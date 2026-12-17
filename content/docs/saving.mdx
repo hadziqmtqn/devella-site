@@ -1,0 +1,58 @@
+---
+title: Saving documents
+description: Autosave in IndexedDB, your own storage, and portable .devella files.
+---
+
+A Devella document is plain JSON. Save it however you like; the editor validates it, and migrates documents from older schema versions, when it loads them.
+
+## Autosave
+
+```html
+<devella-canvas autosave="my-notes"></devella-canvas>
+```
+
+The element keeps the document in IndexedDB under the key and shows it again on the next visit. Use a different key per document. It tells you what it does:
+
+| Event | `detail` |
+| --- | --- |
+| `devella-restore` | `{ key, document }` when a saved document was shown. |
+| `devella-save` | `{ key, document }` when the document was stored. |
+| `devella-autosave-error` | `{ key, error, step }` when IndexedDB fails. |
+
+## Your own storage
+
+Set `document` to show a saved document and listen for `devella-change`:
+
+```js
+canvas.document = await loadFromServer();
+
+canvas.addEventListener('devella-change', (event) => {
+  const { document, origin } = event.detail;
+  saveToServer(document);
+});
+```
+
+`devella-change` fires once after a burst of edits (250 ms of quiet by default). `origin` is `user`, `api` or `undo`. The document in the event is frozen; copy it with `structuredClone` if you want to change it.
+
+Setting `document` replaces what is shown and starts undo history over.
+
+## Images
+
+Imported pictures are processed in a Web Worker: the longest side is scaled to 2,560 px at most and re-encoded to WebP, which drops EXIF data. Each file is stored by its SHA-256 id, so the document JSON only refers to it and stays small. `@devella/web` keeps the files in IndexedDB.
+
+## `.devella` files
+
+A `.devella` file is the document and its pictures in one ZIP (`doc.json` and `assets/`), to move a notebook between browsers or people. The built-in context menu has **Save as .devella file** and **Open .devella file…**. From code:
+
+```js
+const blob = await canvas.editor.exportArchive();
+
+const result = await canvas.editor.importArchive(file);
+if (!result.ok) console.warn('Not a .devella file');
+```
+
+Opening a file replaces the document. SVG pictures in it are sanitized again.
+
+## Pictures and PDF
+
+`editor.export()` makes a PNG, JPG or PDF file of the selection, a page, all pages or the whole canvas. See [Editor API](/docs/editor-api#export).

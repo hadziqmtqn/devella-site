@@ -1,0 +1,80 @@
+---
+title: Getting started
+description: Install @devella/web and put a canvas on a page.
+---
+
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+
+## Install
+
+<Tabs items={['npm', 'pnpm', 'Yarn', 'Bun', 'Deno']}>
+  <Tab value="npm">
+    ```bash
+    npm install @devella/web
+    ```
+  </Tab>
+  <Tab value="pnpm">
+    ```bash
+    pnpm add @devella/web
+    ```
+  </Tab>
+  <Tab value="Yarn">
+    ```bash
+    yarn add @devella/web
+    ```
+  </Tab>
+  <Tab value="Bun">
+    ```bash
+    bun add @devella/web
+    ```
+  </Tab>
+  <Tab value="Deno">
+    ```bash
+    deno add npm:@devella/web
+    ```
+  </Tab>
+</Tabs>
+
+All of them install from the npm registry. `@devella/core` comes with `@devella/web`.
+
+The bundled handwriting fonts load from the package itself, so your bundler must serve files referenced with `new URL(…, import.meta.url)`. Vite, webpack 5, Rollup and esbuild do this.
+
+## Add the canvas
+
+Importing the package registers the `<devella-canvas>` element. Give it a size; it fills its box.
+
+```html
+<devella-canvas autosave="my-notes" style="display: block; height: 100vh"></devella-canvas>
+
+<script type="module">
+  import '@devella/web';
+</script>
+```
+
+That is a working notes app: with `autosave="my-notes"` the element keeps the document in IndexedDB under that key and shows it again on the next visit.
+
+## Save it yourself
+
+To keep documents in your own storage instead, set `document` and listen for `devella-change`:
+
+```js
+import '@devella/web';
+
+const canvas = document.querySelector('devella-canvas');
+const saved = localStorage.getItem('notes');
+if (saved) canvas.document = JSON.parse(saved);
+
+canvas.addEventListener('devella-change', (event) => {
+  localStorage.setItem('notes', JSON.stringify(event.detail.document));
+});
+```
+
+`devella-change` fires once after a burst of edits, not on every keystroke. See [Saving documents](/docs/saving) for the details.
+
+## Next steps
+
+<Cards>
+  <Card title="Options" href="/docs/options" description="Theme, fonts, and which parts of the built-in UI to show." />
+  <Card title="Editor API" href="/docs/editor-api" description="Pick tools, zoom, export and listen to events from code." />
+  <Card title="React" href="/docs/react" description="Use <DevellaCanvas> in a React app." />
+</Cards>

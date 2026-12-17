@@ -1,0 +1,122 @@
+---
+title: Editor API
+description: "Drive the editor from code: documents, tools, the view, pages, export and events."
+---
+
+Every way to get the editor gives the same object:
+
+```js
+// <devella-canvas>: while the element is on the page
+const editor = document.querySelector('devella-canvas').editor;
+
+// React: the ref of <DevellaCanvas>, or the argument of onReady
+<DevellaCanvas ref={editorRef} onReady={(editor) => {}} />
+
+// @devella/core: mount it yourself
+import { createEditor } from '@devella/core';
+const editor = createEditor(container, { theme: 'system' });
+```
+
+Every change made here goes through the same command queue as the user's edits, so `undo()`, `redo()` and the change event cover it too. The full list of methods is in the TypeScript types that ship with `@devella/core` (`Editor`); this page covers the ones most hosts use.
+
+## Documents
+
+| Method | |
+| --- | --- |
+| `load(document)` | Replaces the document; validates and migrates it first. Clears undo history. |
+| `getDocument()` | The current document, frozen. Save it as JSON. |
+| `undo()` / `redo()` | Return whether there was something to undo or redo. |
+| `canUndo()` / `canRedo()` | Whether there is something to undo or redo now. |
+| `setTitle(title)` | Renames the document, as one undo step. The title is shown top-left and names exported files. |
+
+## Tools
+
+```js
+editor.setTool('pen');
+editor.setTool('note');
+editor.setTool('rect', { /* what new shapes look like */ });
+editor.getTool(); // 'rect'
+```
+
+Tools: `select`, `lasso`, `hand`, `text`, `note`, `rect`, `ellipse`, `diamond`, `line`, `arrow`, `table`, `todo`, `pen`, `highlighter`, `eraser`, `washi`. After placing a block the editor goes back to `select`; the pen, highlighter, eraser, washi tape and hand stay picked. Options passed to `setTool` set what new blocks look like and are kept for next time.
+
+## Selection
+
+| Method | |
+| --- | --- |
+| `getSelection()` / `setSelection(ids)` | The selected element ids. |
+| `deleteElements(ids?)` | Deletes them (default: the selection). Lines attached to them go too. |
+| `duplicateElements(ids?)` | Copies them, and returns the new ids. |
+| `moveElements(dx, dy, ids?)` | Moves them by that much. |
+| `lockElements(ids?)` / `unlockElements(ids?)` | Locked elements can be selected but not moved or resized. |
+
+## The view
+
+| Method | |
+| --- | --- |
+| `zoomBy(factor)` | Zooms around the middle; `1.2` zooms in a step, `1 / 1.2` out. Clamped to 10–400%. |
+| `zoomTo(zoom)` | Zooms to `zoom` (1 is 100%). |
+| `zoomToFit(ids?)` | Shows every page and element, or only `ids` ("Show all"). |
+| `zoomToSheet(id)` | Fits page `id` on screen. |
+| `centerOn(ids)` | Pans so the elements are centred, keeping the zoom. |
+| `getViewport()` / `setViewport(viewport)` | Pan and zoom: `screen = world × zoom + (x, y)`. |
+
+## Pages
+
+| Method | |
+| --- | --- |
+| `addSheet(options?)` | Adds a page and returns its id. |
+| `addCover()` | Adds a notebook cover. |
+| `renameSheet(id, name)` / `removeSheet(id)` / `duplicateSheet(id)` | |
+| `reorderSheet(id, index)` | Moves a page in the page order. |
+| `setSheetSize(id, { size, orientation })` | `size` such as `'A4'` or `'Letter'`; `orientation` `portrait` or `landscape`. |
+| `enterReadingMode(sheetId?)` / `exitReadingMode()` | Reading mode shows one page at a time, like a book. |
+
+## Export
+
+```js
+const file = await editor.export({ format: 'pdf', scope: 'pages' });
+```
+
+| Option | |
+| --- | --- |
+| `format` | `png` (default), `jpg` or `pdf`. |
+| `scope` | `selection`, `page`, `pages` or `canvas`. Default: the selection when there is one, else the page most in view. |
+| `sheet` | For `page`: the page's id. |
+| `ids` | For `selection`: the blocks. |
+| `scale` | Pixels per document px: 1, 2 or 3. Default 2, and 3 for PDF pages. |
+| `background` | For `selection`: `transparent` (PNG only), `paper` or `pattern`. |
+
+`export` resolves to a `File` named after the document's title; all pages as PNG or JPG come as a ZIP. Every export carries the Devella watermark. `exportSvg(options)` returns the standalone SVG documents instead, and `copyImage(options)` puts a PNG on the clipboard (call it from the click that asks for it).
+
+For `.devella` files, see [Saving documents](/docs/saving#devella-files).
+
+## Theme
+
+`getTheme()`, `setTheme('system' | 'light' | 'dark')`, and `getResolvedTheme()` for the tone it gives now (`light` or `dark`).
+
+## Events
+
+`on(type, listener)` returns a function that stops listening.
+
+```js
+const stop = editor.on('change', ({ document, origin }) => save(document));
+stop();
+```
+
+| Event | Fires |
+| --- | --- |
+| `change` | After a burst of changes, `changeDelay` ms (250 by default) after the last one. Save from here. |
+| `selectionchange` | When the selection changes, at once. |
+| `toolchange` | When the tool changes (`setTool`, a key, or back to select after placing a block). |
+| `viewport` | At most once per frame, after a pan or zoom. |
+| `themechange` | When the theme setting changes, or the system's mode changes what `system` resolves to. |
+| `readingchange` | When reading mode starts, shows another page, or stops (with `null`). |
+| `activity` | When typing in a block starts or ends, or a drag on the canvas starts or ends. |
+| `contextmenu` | When the user asks for a context menu. With `toolbar: false`, show your own from here. |
+
+`<devella-canvas>` also dispatches DOM events for the common ones: `devella-change` and `devella-themechange`, plus the autosave events.
+
+## Removing the editor
+
+`editor.destroy()` removes it. A change still waiting for `changeDelay` fires first. The custom element does this on its own when it leaves the page.

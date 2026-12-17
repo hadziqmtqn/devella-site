@@ -1,0 +1,36 @@
+---
+title: Introduction
+description: An aesthetic notes canvas for the web, typed handwriting first and freehand pen optional.
+---
+
+Devella is a notes canvas you can put in any web page. People type in handwriting fonts, add sticky notes, to-do lists, tables and shapes, decorate with washi tape and stickers, and write with an optional pen, on notebook pages that sit on an infinite canvas.
+
+It ships as three npm packages:
+
+| Package | Use it when |
+| --- | --- |
+| `@devella/web` | You want the `<devella-canvas>` custom element. Works in any page or framework, with autosave, image storage, the clipboard and SVG sanitizing already wired in. **Start here.** |
+| `@devella/react` | You use React. `<DevellaCanvas>` is a thin wrapper around `<devella-canvas>`. |
+| `@devella/core` | You mount the editor yourself, or work with documents outside a browser (Node, Web Workers). Framework-free. |
+
+<Callout title="Not on npm yet">
+  Version 0.1.0 is being prepared for its first release. Until it is published, try the editor in the [playground](https://play.devella.bekenweb.com).
+</Callout>
+
+## What's inside
+
+- **Typed handwriting.** Patrick Hand, Caveat, Gochi Hand, Kalam, Playpen Sans and Pacifico are bundled with the package and never loaded from the internet.
+- **Blocks.** Text, sticky notes, to-do lists, tables, shapes, and lines and arrows that attach to blocks and table rows.
+- **Ink.** Pen, highlighter, eraser and lasso.
+- **Notebook.** Pages with paper templates and covers, reading mode, washi tape, stickers and images.
+- **Export.** PNG, JPG and PDF, and a portable `.devella` file.
+- **Built-in UI.** Toolbar, quick-settings bubble, settings panel, Pages panel and find bar, on desktop, tablet and phone. Hide all of it or parts of it.
+
+<Cards>
+  <Card title="Getting started" href="/docs/getting-started" description="Put a canvas on a page in two lines." />
+  <Card title="React" href="/docs/react" description="The <DevellaCanvas> component." />
+  <Card title="Saving documents" href="/docs/saving" description="Autosave, your own storage, and .devella files." />
+  <Card title="Editor API" href="/docs/editor-api" description="Drive the editor from code." />
+</Cards>
+
+Devella is open source under the [MIT licence](https://github.com/hadziqmtqn/devella/blob/main/LICENSE). The bundled fonts are under the SIL Open Font License 1.1.

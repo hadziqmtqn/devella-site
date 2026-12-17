@@ -1,0 +1,15 @@
+{
+  "title": "Docs",
+  "pages": [
+    "index",
+    "getting-started",
+    "react",
+    "---Guides---",
+    "options",
+    "saving",
+    "editor-api",
+    "keyboard-shortcuts",
+    "---Reference---",
+    "browser-support"
+  ]
+}
