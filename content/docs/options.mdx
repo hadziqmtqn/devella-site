@@ -1,0 +1,82 @@
+---
+title: Options
+description: Theme, fonts, the SVG sanitizer, and which parts of the built-in UI to show.
+---
+
+`<devella-canvas>` takes its options as attributes and properties. `<DevellaCanvas>` takes the same ones as props, and `createEditor` from `@devella/core` as an options object.
+
+| Option | Element | |
+| --- | --- | --- |
+| `autosave` | attribute | Key to autosave the document under in IndexedDB. Removing it turns autosave off. |
+| `theme` | attribute | `system` (default), `light` or `dark`. `system` follows the system's light or dark mode as it changes. |
+| `document` | property | A saved document to show. It is validated and migrated from older schema versions; undo history starts over. |
+| `fonts` | property | Extra fonts, or replacements for bundled ones. |
+| `svgSanitizer` | property | Cleans imported SVG files. |
+| `toolbar` | property | `false` hides the whole built-in UI. |
+| `ui` | property | Hides parts of the built-in UI. |
+
+`toolbar` and `ui` are read when the element joins the page, so set them before you add it. In React, changing them rebuilds the editor with the current document.
+
+## Theme
+
+```html
+<devella-canvas theme="dark"></devella-canvas>
+```
+
+Set in code, the theme wins over the choice the user made earlier in the built-in UI (which the browser keeps). Left out, that choice applies. Change it later with `canvas.editor.setTheme('light')`; listen for `devella-themechange` to follow it.
+
+## Fonts
+
+Six handwriting fonts are bundled: **Patrick Hand** (the default), Caveat, Gochi Hand, Kalam, Playpen Sans and Pacifico. They load from the package, never from the internet.
+
+Add a font, or replace a bundled one by using its name:
+
+```js
+canvas.fonts = [
+  { name: 'Caveat', url: '/fonts/caveat.woff2' },
+  { name: 'My Hand', url: '/fonts/my-hand.woff2', weight: '400 700' },
+];
+```
+
+| Field | |
+| --- | --- |
+| `name` | Family name, as text styles name it. |
+| `url` | The font file, preferably woff2. A relative URL resolves against the page. |
+| `weight` | `400`, `700`, or a range such as `'400 700'` for a variable font. Default 400. |
+| `style` | `normal` (default) or `italic`. |
+| `unicodeRange` | CSS `unicode-range`; the browser downloads the file only for text in this range. |
+
+## SVG sanitizer
+
+SVG files people import are cleaned before they are shown, and always shown as an image, never inserted into the page. `@devella/web` uses DOMPurify with its SVG profile. You can pass your own function from `string` to `string` as `svgSanitizer`, but you cannot turn sanitizing off. With `@devella/core` alone and no sanitizer, SVG imports are refused.
+
+## Built-in UI
+
+`toolbar: false` hides all of it. To hide parts, pass `ui` with the parts set to `false`:
+
+```js
+const canvas = document.createElement('devella-canvas');
+canvas.ui = { zoom: false, pages: false, more: false };
+document.body.append(canvas);
+```
+
+| Part | What it is |
+| --- | --- |
+| `tools` | The tool toolbar, top centre (bottom on narrow screens). |
+| `history` | Undo and Redo at the end of the toolbar. |
+| `zoom` | The zoom bar, bottom-left. |
+| `reading` | Reading mode's book button and its Previous / Next bar. `enterReadingMode()` still works without it. |
+| `contextMenu` | The context menu: right click, long press, or Shift + F10. Without it the browser's own menu opens. |
+| `pages` | The Pages panel (thumbnails and outline), its button, and the page indicator. |
+| `brand` | The Devella wordmark and the document's title, top-left. |
+| `more` | The More (⋯) menu, top-right: Keyboard shortcuts and Clear all elements. |
+| `find` | The find bar, Ctrl/Cmd + F. Without it the browser's own find keeps the key. |
+| `bubble` | The quick-settings bubble next to the selected blocks. |
+| `formatBubble` | The format bubble over words selected while typing, with its link box. |
+| `strip` | The strip of settings under the toolbar for drawing tools. |
+| `settings` | The full settings panel, opened from ⋯, Ctrl/Cmd + \ or the context menu. |
+| `export` | The Export button and dialog. `editor.export()` still works without it. |
+
+## Watermark
+
+The canvas and every export carry a small Devella watermark at the bottom-right. It cannot be turned off through options.
