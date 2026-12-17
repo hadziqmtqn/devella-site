@@ -1,16 +1,53 @@
 import { expect, test } from '@playwright/test';
 
-test('the home page links to the docs and the playground', async ({ page }) => {
+test('the landing page links to the docs, the playground and GitHub', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1, name: 'Devella' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Open the canvas' })).toHaveAttribute(
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Neat, handwritten notes on any page' }),
+  ).toBeVisible();
+  const hero = page.locator('main section').first();
+  await expect(hero.getByRole('link', { name: 'Open the canvas' })).toHaveAttribute(
     'href',
     'https://play.devella.bekenweb.com',
   );
-  await page.getByRole('link', { name: 'Read the docs' }).click();
+  await expect(hero.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/hadziqmtqn/devella',
+  );
+  await hero.getByRole('link', { name: 'Get started' }).click();
   await expect(page).toHaveURL(/\/docs$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Introduction' })).toBeVisible();
 });
+
+test('the landing page has one h1, named sections and FAQ data', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+  for (const name of [
+    'Write, arrange, connect',
+    'Start on the right paper',
+    'A web component and a React component',
+    'Open source, MIT licensed',
+    'Frequently asked questions',
+  ]) {
+    await expect(page.getByRole('region', { name })).toBeVisible();
+  }
+  const faq = page.getByRole('region', { name: 'Frequently asked questions' });
+  await faq.getByText('Is Devella free?').click();
+  await expect(faq.getByText('MIT License, which also allows')).toBeVisible();
+  const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
+  expect(JSON.parse(jsonLd ?? '[]')[1].mainEntity).toHaveLength(7);
+});
+
+for (const width of [375, 768, 1280]) {
+  test(`the landing page fits ${width} px without scrolling sideways`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(0);
+  });
+}
 
 test('every page in the sidebar opens', async ({ page }) => {
   await page.goto('/docs');
@@ -44,10 +81,12 @@ test('the install command switches package manager', async ({ page }) => {
   await expect(page.getByText('bun add @devella/web')).toBeVisible();
 });
 
-test('the docs load nothing from other hosts', async ({ page }) => {
-  const hosts = new Set<string>();
-  page.on('request', (request) => hosts.add(new URL(request.url()).host));
-  await page.goto('/docs/getting-started');
-  await page.waitForLoadState('networkidle');
-  expect([...hosts]).toEqual(['localhost:3000']);
-});
+for (const path of ['/', '/docs/getting-started']) {
+  test(`${path} loads nothing from other hosts`, async ({ page }) => {
+    const hosts = new Set<string>();
+    page.on('request', (request) => hosts.add(new URL(request.url()).host));
+    await page.goto(path);
+    await page.waitForLoadState('networkidle');
+    expect([...hosts]).toEqual(['localhost:3000']);
+  });
+}

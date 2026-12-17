@@ -1,0 +1,197 @@
+/* The landing page's own colours and motion. Text, surfaces and borders come from Fumadocs'
+   theme, so the page and the docs share one look; these add the Devella pink and the paper. */
+
+.landing {
+  --ld-brand: #d63a72;
+  --ld-tint: #b8285a;
+  --ld-tint-ink: #ffffff;
+  --ld-soft: rgb(214 58 114 / 0.14);
+  --ld-dot: rgb(43 40 64 / 0.2);
+  --ld-shadow: 0 18px 48px rgb(28 25 48 / 0.14), 0 2px 6px rgb(28 25 48 / 0.06);
+  /* `@theme inline` emits no variables, so the stack is spelled out here. */
+  font-family: var(--font-playpen-local), ui-rounded, system-ui, sans-serif;
+  scroll-padding-top: 5rem;
+}
+
+.dark .landing {
+  --ld-brand: #ff5c8f;
+  --ld-tint: #ff5c8f;
+  --ld-tint-ink: #1d0a12;
+  --ld-soft: rgb(255 92 143 / 0.2);
+  --ld-dot: rgb(255 255 255 / 0.16);
+  --ld-shadow: 0 18px 48px rgb(0 0 0 / 0.5), 0 2px 6px rgb(0 0 0 / 0.3);
+}
+
+html:has(.landing) {
+  scroll-padding-top: 5rem;
+}
+
+.ld-dots {
+  background-image: radial-gradient(circle at center, var(--ld-dot) 1.3px, transparent 1.7px);
+  background-size: 24px 24px;
+}
+
+/* A highlighter stroke behind a phrase. */
+.ld-mark {
+  background:
+    linear-gradient(transparent 60%, var(--ld-soft) 60%, var(--ld-soft) 94%, transparent 94%)
+    no-repeat 0 0 / 100% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 4px;
+  color: inherit;
+}
+
+.ld-sticky {
+  background: #ffe58f;
+  color: #2b2840;
+}
+
+.ld-sticky-mint {
+  background: #c9f0e0;
+  color: #2b2840;
+}
+
+.ld-tape {
+  background: rgb(255 120 170 / 0.6);
+}
+
+.ld-lift {
+  transition: transform 0.15s ease;
+}
+
+.ld-lift:hover {
+  transform: translateY(-2px);
+}
+
+/* The editor mock in the hero: sized in container units so it scales as one picture. */
+.mock {
+  container-type: inline-size;
+}
+
+.mock-stage {
+  position: relative;
+  aspect-ratio: 16 / 9.4;
+  overflow: hidden;
+}
+
+.mock-stage > * {
+  position: absolute;
+}
+
+.mock-title {
+  left: 6%;
+  top: 16%;
+  font-size: 6.4cqw;
+  line-height: 1;
+}
+
+.mock-notes {
+  left: 5%;
+  top: 34%;
+  width: 37%;
+  height: 50%;
+  padding: 1.4cqw 2cqw;
+  font-size: 1.75cqw;
+  line-height: 3.1cqw;
+  background-image: linear-gradient(var(--color-fd-border) 1px, transparent 1px);
+  background-size: 100% 3.1cqw;
+  background-position: 0 3.1cqw;
+}
+
+.mock-notes-title {
+  font-size: 2cqw;
+}
+
+.mock-caret {
+  width: 0.25cqw;
+  height: 2cqw;
+  margin-left: 0.5cqw;
+  vertical-align: -0.4cqw;
+}
+
+@media (max-width: 600px) {
+  .mock-stage {
+    aspect-ratio: 4 / 3.5;
+  }
+  .mock-extra {
+    display: none;
+  }
+  .mock-title {
+    top: 8%;
+  }
+  .mock-notes {
+    left: 5%;
+    top: 30%;
+    width: 90%;
+    height: 62%;
+    padding: 6px 18px;
+    font-size: 14px;
+    line-height: 28px;
+    background-size: 100% 28px;
+    background-position: 0 34px;
+  }
+  .mock-notes-title {
+    font-size: 16px;
+  }
+  .mock-caret {
+    width: 2px;
+    height: 16px;
+    vertical-align: -3px;
+  }
+}
+
+@keyframes ld-sweep {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+@keyframes ld-float {
+  50% {
+    transform: translateY(-8px) rotate(var(--r, 0deg));
+  }
+}
+
+@keyframes ld-draw {
+  from {
+    stroke-dashoffset: var(--len, 200);
+  }
+}
+
+@keyframes ld-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.ld-sweep {
+  animation: ld-sweep 1s ease-out 0.3s backwards;
+}
+
+.ld-float {
+  animation: ld-float 5.5s ease-in-out infinite;
+}
+
+.ld-draw {
+  stroke-dasharray: var(--len, 200);
+  animation: ld-draw 1.6s ease-out 0.4s backwards;
+}
+
+.ld-blink {
+  animation: ld-blink 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ld-sweep,
+  .ld-float,
+  .ld-draw,
+  .ld-blink {
+    animation: none;
+  }
+  .ld-lift,
+  .ld-lift:hover {
+    transition: none;
+    transform: none;
+  }
+}

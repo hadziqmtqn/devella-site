@@ -4,6 +4,14 @@
 
 @theme inline {
   --font-hand: var(--font-patrick-hand), "Comic Sans MS", cursive;
+  /* The landing page's fonts and colours (app/(home)/fonts.ts and home.css). */
+  --font-caveat: var(--font-caveat-local), cursive;
+  --font-playpen: var(--font-playpen-local), ui-rounded, system-ui, sans-serif;
+  --color-ld-brand: var(--ld-brand);
+  --color-ld-tint: var(--ld-tint);
+  --color-ld-tint-ink: var(--ld-tint-ink);
+  --color-ld-soft: var(--ld-soft);
+  --shadow-ld: var(--ld-shadow);
 }
 
 html {

@@ -22,4 +22,4 @@ Pages are MDX files in `content/docs/`; `content/docs/meta.json` sets their orde
 
 ## License
 
-[MIT](LICENSE). The Patrick Hand font in `app/fonts/` is under the SIL Open Font License 1.1 (`app/fonts/OFL-patrick-hand.txt`).
+[MIT](LICENSE). The Patrick Hand, Caveat and Playpen Sans fonts in `app/fonts/` are under the SIL Open Font License 1.1 (`app/fonts/OFL-*.txt`).
