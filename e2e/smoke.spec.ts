@@ -38,6 +38,62 @@ test('the landing page has one h1, named sections and FAQ data', async ({ page }
   expect(JSON.parse(jsonLd ?? '[]')[1].mainEntity).toHaveLength(7);
 });
 
+test('the landing header turns into a pill when the page scrolls', async ({ page }) => {
+  await page.goto('/');
+  const header = page.locator('#nd-nav');
+  await expect(header).toHaveAttribute('data-scrolled', 'false');
+  await page.mouse.wheel(0, 800);
+  await expect(header).toHaveAttribute('data-scrolled', 'true');
+  await page.keyboard.press('Home');
+  await expect(header).toHaveAttribute('data-scrolled', 'false');
+});
+
+test('the landing header links are reachable from the keyboard', async ({ page }) => {
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  for (const name of ['Features', 'Pages', 'FAQ', 'Docs', 'Playground']) {
+    await expect(nav.getByRole('link', { name })).toBeVisible();
+  }
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Devella home' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(nav.getByRole('link', { name: 'Features' })).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeHidden();
+});
+
+test('the landing header has a menu on phones', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/');
+  await expect(page.getByRole('navigation', { name: 'Main' })).toBeHidden();
+  const button = page.getByRole('button', { name: 'Open menu' });
+  await button.click();
+  const menu = page.getByRole('navigation', { name: 'Menu' });
+  await expect(menu.getByRole('link', { name: 'GitHub' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  await button.click();
+  await menu.getByRole('link', { name: 'FAQ' }).click();
+  await expect(menu).toBeHidden();
+  await expect(page.getByRole('heading', { name: 'Frequently asked questions' })).toBeInViewport();
+});
+
+test('search opens from the landing header', async ({ page }) => {
+  await page.goto('/');
+  await page
+    .locator('#nd-nav')
+    .getByRole('button', { name: /search/i })
+    .click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('combobox', { name: 'Search' }).fill('autosave');
+  await expect(dialog.getByText('Saving documents').first()).toBeVisible();
+});
+
+test('the docs keep the Fumadocs header', async ({ page }) => {
+  await page.goto('/docs');
+  await expect(page.locator('.island')).toHaveCount(0);
+  await expect(page.getByRole('navigation', { name: 'Main' })).toHaveCount(0);
+});
+
 for (const width of [375, 768, 1280]) {
   test(`the landing page fits ${width} px without scrolling sideways`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });

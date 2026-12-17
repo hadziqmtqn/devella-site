@@ -20,7 +20,8 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <main className="flex-1">
+    // HomeLayout already renders the <main> element.
+    <div className="flex-1">
       <JsonLd />
       <Hero />
       <Features />
@@ -29,6 +30,6 @@ export default function HomePage() {
       <OpenSource />
       <Faq />
       <Closing />
-    </main>
+    </div>
   );
 }

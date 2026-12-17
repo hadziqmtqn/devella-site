@@ -38,6 +38,15 @@ export const toolbar: (keyof typeof icons | '|')[] = [
   'insert',
 ];
 
+/** The landing page header's links (components/home/island-nav.tsx). */
+export const navLinks: { label: string; href: string }[] = [
+  { label: 'Features', href: '/#features' },
+  { label: 'Pages', href: '/#pages' },
+  { label: 'FAQ', href: '/#faq' },
+  { label: 'Docs', href: '/docs' },
+  { label: 'Playground', href: playgroundUrl },
+];
+
 export const worksWith = ['Plain HTML', 'React', 'Next.js', 'Vue', 'Svelte', 'Astro'];
 
 export interface Feature {

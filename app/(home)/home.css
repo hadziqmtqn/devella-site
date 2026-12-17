@@ -94,6 +94,85 @@ html:has(.landing) {
   transform: translateY(-2px);
 }
 
+/* The header (components/home/island-nav.tsx): flat at the top, a floating glass pill once the
+   page scrolls (data-scrolled). No `display` in these rules: they aren't in a cascade layer, so
+   they would beat Tailwind's responsive `hidden` utilities. */
+.island {
+  max-width: 1160px;
+  padding: 0 4px 0 8px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  transition:
+    max-width 0.35s ease,
+    padding 0.35s ease,
+    border-color 0.35s ease,
+    border-radius 0.35s ease,
+    background-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.island-bar[data-scrolled="true"] .island {
+  max-width: 1040px;
+  padding: 0 8px 0 14px;
+  border-color: var(--color-fd-border);
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--color-fd-background) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 10px 30px rgb(28 25 48 / 0.16);
+}
+
+.island-link {
+  padding: 10px 13px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-fd-muted-foreground);
+  white-space: nowrap;
+}
+
+.island-link:hover {
+  background: var(--ld-soft);
+  color: var(--color-fd-foreground);
+}
+
+.island-icon {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 999px;
+  color: var(--color-fd-muted-foreground);
+}
+
+.island-icon:hover {
+  background: var(--ld-soft);
+  color: var(--color-fd-foreground);
+}
+
+.island-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  gap: 10px;
+  padding: 10px 10px 14px;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 24px;
+  background: var(--color-fd-popover);
+  box-shadow: 0 18px 40px rgb(28 25 48 / 0.22);
+}
+
+.island-menu-link {
+  padding: 13px 16px;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.island-menu-link:hover {
+  background: var(--ld-soft);
+}
+
 /* The editor mock in the hero: sized in container units so it scales as one picture. */
 .mock {
   container-type: inline-size;
@@ -218,6 +297,9 @@ html:has(.landing) {
   .ld-draw,
   .ld-blink {
     animation: none;
+  }
+  .island {
+    transition: none;
   }
   .ld-lift,
   .ld-lift:hover {
