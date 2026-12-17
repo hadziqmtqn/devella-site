@@ -28,8 +28,10 @@ export function OpenSource() {
             >
               <span
                 aria-hidden="true"
-                className="absolute -top-2.5 left-7 h-5 w-[70px] -rotate-3 opacity-55"
-                style={{ background: column.color }}
+                className="ld-tape absolute -top-3.5 left-7 h-7 w-20 -rotate-3"
+                style={{
+                  ['--tape' as string]: `color-mix(in srgb, ${column.color} 70%, transparent)`,
+                }}
               />
               <h3 className="flex items-center gap-2.5 text-lg font-semibold">
                 <span

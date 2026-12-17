@@ -23,19 +23,19 @@ export function Pages() {
             planning. A notebook can start with a cover.
           </p>
         </SectionHeading>
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(220px,1fr))] sm:gap-5">
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-7 pt-3 sm:grid-cols-[repeat(auto-fit,minmax(220px,1fr))] sm:gap-x-5 sm:gap-y-9">
           {papers.map((paper, i) => (
             <li
               key={paper.kind}
-              className="relative overflow-hidden rounded-[18px] border bg-fd-card transition-[rotate] duration-200 hover:rotate-0 motion-reduce:transition-none"
+              className="relative rounded-[18px] border bg-fd-card transition-[rotate] duration-200 hover:rotate-0 motion-reduce:transition-none"
               style={{ rotate: tilts[i] }}
             >
               <span
                 aria-hidden="true"
-                className="ld-tape absolute top-2.5 left-1/2 z-10 -ml-9 h-5.5 w-18"
+                className="ld-tape absolute -top-3.5 left-1/2 z-10 -ml-10 h-7 w-20"
                 style={{ rotate: i % 2 ? '5deg' : '-4deg' }}
               />
-              <div className="aspect-[16/11] border-b bg-fd-background">
+              <div className="aspect-[16/11] overflow-hidden rounded-t-[17px] border-b bg-fd-background">
                 <PaperPreview kind={paper.kind} />
               </div>
               <div className="px-3.5 pt-3 pb-4 sm:px-5 sm:pt-4 sm:pb-5">
