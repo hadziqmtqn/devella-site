@@ -45,7 +45,8 @@ for (const width of [375, 768, 1280]) {
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
-    expect(overflow).toBe(0);
+    // ≤ 0: Linux runners' classic scrollbars make clientWidth exceed scrollWidth.
+    expect(overflow).toBeLessThanOrEqual(0);
   });
 }
 
