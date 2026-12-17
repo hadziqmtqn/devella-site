@@ -14,6 +14,7 @@ Fumadocs (`fumadocs-core`, `fumadocs-ui`, `fumadocs-mdx`) on Next.js, Tailwind C
 
 ```
 app/            routes: (home) landing, docs/, search and llms.txt routes
+components/home one file per landing section; data.ts holds the lists (features, FAQ…)
 content/docs/   the documentation pages (MDX) and meta.json (sidebar order)
 components/     MDX components, search dialog, providers
 lib/            source loader, layout options, shared constants (URLs)
@@ -23,6 +24,7 @@ e2e/            Playwright specs against the static export
 ## Rules
 
 - **Nothing loads from the internet.** No Google Fonts, CDNs, analytics or remote images. Fonts are self-hosted (`next/font/local`); the e2e spec checks that pages only request their own host.
+- **The landing page only claims what the editor does.** Check each feature, FAQ answer and roadmap item in `components/home/data.ts` against hadziqmtqn/devella before changing it.
 - **Docs describe the published packages.** When the editor's API changes, the docs follow the released version, not `main`. Generate from the packages where possible (the keyboard shortcuts page uses `shortcutGroups()` from `@devella/core`) instead of copying by hand.
 - **US English**, wording as in the editor and its READMEs. Product names: Devella, `<devella-canvas>`, `<DevellaCanvas>`.
 - Frontmatter values containing `: ` must be quoted (YAML).

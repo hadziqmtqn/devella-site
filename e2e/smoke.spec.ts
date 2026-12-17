@@ -1,16 +1,110 @@
 import { expect, test } from '@playwright/test';
 
-test('the home page links to the docs and the playground', async ({ page }) => {
+test('the landing page links to the docs, the playground and GitHub', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1, name: 'Devella' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Open the canvas' })).toHaveAttribute(
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Neat, handwritten notes on any page' }),
+  ).toBeVisible();
+  const hero = page.locator('main section').first();
+  await expect(hero.getByRole('link', { name: 'Open the canvas' })).toHaveAttribute(
     'href',
     'https://play.devella.bekenweb.com',
   );
-  await page.getByRole('link', { name: 'Read the docs' }).click();
+  await expect(hero.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/hadziqmtqn/devella',
+  );
+  await hero.getByRole('link', { name: 'Get started' }).click();
   await expect(page).toHaveURL(/\/docs$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Introduction' })).toBeVisible();
 });
+
+test('the landing page has one h1, named sections and FAQ data', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+  for (const name of [
+    'Write, arrange, connect',
+    'Start on the right paper',
+    'A web component and a React component',
+    'Open source, MIT licensed',
+    'Frequently asked questions',
+  ]) {
+    await expect(page.getByRole('region', { name })).toBeVisible();
+  }
+  const faq = page.getByRole('region', { name: 'Frequently asked questions' });
+  await faq.getByText('Is Devella free?').click();
+  await expect(faq.getByText('MIT License, which also allows')).toBeVisible();
+  const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
+  expect(JSON.parse(jsonLd ?? '[]')[1].mainEntity).toHaveLength(7);
+});
+
+test('the landing header turns into a pill when the page scrolls', async ({ page }) => {
+  await page.goto('/');
+  const header = page.locator('#nd-nav');
+  await expect(header).toHaveAttribute('data-scrolled', 'false');
+  await page.mouse.wheel(0, 800);
+  await expect(header).toHaveAttribute('data-scrolled', 'true');
+  await page.keyboard.press('Home');
+  await expect(header).toHaveAttribute('data-scrolled', 'false');
+});
+
+test('the landing header links are reachable from the keyboard', async ({ page }) => {
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  for (const name of ['Features', 'Pages', 'FAQ', 'Docs', 'Playground']) {
+    await expect(nav.getByRole('link', { name })).toBeVisible();
+  }
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Devella home' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(nav.getByRole('link', { name: 'Features' })).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeHidden();
+});
+
+test('the landing header has a menu on phones', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/');
+  await expect(page.getByRole('navigation', { name: 'Main' })).toBeHidden();
+  const button = page.getByRole('button', { name: 'Open menu' });
+  await button.click();
+  const menu = page.getByRole('navigation', { name: 'Menu' });
+  await expect(menu.getByRole('link', { name: 'GitHub' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  await button.click();
+  await menu.getByRole('link', { name: 'FAQ' }).click();
+  await expect(menu).toBeHidden();
+  await expect(page.getByRole('heading', { name: 'Frequently asked questions' })).toBeInViewport();
+});
+
+test('search opens from the landing header', async ({ page }) => {
+  await page.goto('/');
+  await page
+    .locator('#nd-nav')
+    .getByRole('button', { name: /search/i })
+    .click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('combobox', { name: 'Search' }).fill('autosave');
+  await expect(dialog.getByText('Saving documents').first()).toBeVisible();
+});
+
+test('the docs keep the Fumadocs header', async ({ page }) => {
+  await page.goto('/docs');
+  await expect(page.locator('.island')).toHaveCount(0);
+  await expect(page.getByRole('navigation', { name: 'Main' })).toHaveCount(0);
+});
+
+for (const width of [375, 768, 1280]) {
+  test(`the landing page fits ${width} px without scrolling sideways`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    // ≤ 0: Linux runners' classic scrollbars make clientWidth exceed scrollWidth.
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+}
 
 test('every page in the sidebar opens', async ({ page }) => {
   await page.goto('/docs');
@@ -44,10 +138,12 @@ test('the install command switches package manager', async ({ page }) => {
   await expect(page.getByText('bun add @devella/web')).toBeVisible();
 });
 
-test('the docs load nothing from other hosts', async ({ page }) => {
-  const hosts = new Set<string>();
-  page.on('request', (request) => hosts.add(new URL(request.url()).host));
-  await page.goto('/docs/getting-started');
-  await page.waitForLoadState('networkidle');
-  expect([...hosts]).toEqual(['localhost:3000']);
-});
+for (const path of ['/', '/docs/getting-started']) {
+  test(`${path} loads nothing from other hosts`, async ({ page }) => {
+    const hosts = new Set<string>();
+    page.on('request', (request) => hosts.add(new URL(request.url()).host));
+    await page.goto(path);
+    await page.waitForLoadState('networkidle');
+    expect([...hosts]).toEqual(['localhost:3000']);
+  });
+}

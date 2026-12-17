@@ -1,0 +1,309 @@
+/* The landing page's own colours and motion. Text, surfaces and borders come from Fumadocs'
+   theme, so the page and the docs share one look; these add the Devella pink and the paper. */
+
+.landing {
+  --ld-brand: #d63a72;
+  --ld-tint: #b8285a;
+  --ld-tint-ink: #ffffff;
+  --ld-soft: rgb(214 58 114 / 0.14);
+  --ld-dot: rgb(43 40 64 / 0.2);
+  --ld-shadow: 0 18px 48px rgb(28 25 48 / 0.14), 0 2px 6px rgb(28 25 48 / 0.06);
+  /* `@theme inline` emits no variables, so the stack is spelled out here. */
+  font-family: var(--font-playpen-local), ui-rounded, system-ui, sans-serif;
+  scroll-padding-top: 5rem;
+}
+
+.dark .landing {
+  --ld-brand: #ff5c8f;
+  --ld-tint: #ff5c8f;
+  --ld-tint-ink: #1d0a12;
+  --ld-soft: rgb(255 92 143 / 0.2);
+  --ld-dot: rgb(255 255 255 / 0.16);
+  --ld-shadow: 0 18px 48px rgb(0 0 0 / 0.5), 0 2px 6px rgb(0 0 0 / 0.3);
+}
+
+html:has(.landing) {
+  scroll-padding-top: 5rem;
+}
+
+.ld-dots {
+  background-image: radial-gradient(circle at center, var(--ld-dot) 1.3px, transparent 1.7px);
+  background-size: 24px 24px;
+}
+
+/* A highlighter stroke behind a phrase. */
+.ld-mark {
+  background:
+    linear-gradient(transparent 60%, var(--ld-soft) 60%, var(--ld-soft) 94%, transparent 94%)
+    no-repeat 0 0 / 100% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 4px;
+  color: inherit;
+}
+
+.ld-sticky {
+  background: #ffe58f;
+  color: #2b2840;
+}
+
+.ld-sticky-mint {
+  background: #c9f0e0;
+  color: #2b2840;
+}
+
+/* Washi tape: translucent paper with a printed stripe and a little sheen, torn zigzag at both
+   ends. Set --tape for another colour. */
+.ld-tape {
+  --tape: rgb(255 120 170 / 0.72);
+  background:
+    linear-gradient(to bottom, rgb(255 255 255 / 0.28), transparent 45%, rgb(0 0 0 / 0.06)),
+    repeating-linear-gradient(-55deg, rgb(255 255 255 / 0.24) 0 3px, transparent 3px 8px),
+    var(--tape);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    96% 12%,
+    100% 25%,
+    96% 37%,
+    100% 50%,
+    96% 62%,
+    100% 75%,
+    96% 87%,
+    100% 100%,
+    0 100%,
+    4% 87%,
+    0 75%,
+    4% 62%,
+    0 50%,
+    4% 37%,
+    0 25%,
+    4% 12%
+  );
+}
+
+.dark .ld-tape {
+  --tape: rgb(255 120 170 / 0.85);
+}
+
+.ld-lift {
+  transition: transform 0.15s ease;
+}
+
+.ld-lift:hover {
+  transform: translateY(-2px);
+}
+
+/* The header (components/home/island-nav.tsx): flat at the top, a floating glass pill once the
+   page scrolls (data-scrolled). No `display` in these rules: they aren't in a cascade layer, so
+   they would beat Tailwind's responsive `hidden` utilities. */
+.island {
+  max-width: 1160px;
+  padding: 0 4px 0 8px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  transition:
+    max-width 0.35s ease,
+    padding 0.35s ease,
+    border-color 0.35s ease,
+    border-radius 0.35s ease,
+    background-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.island-bar[data-scrolled="true"] .island {
+  max-width: 1040px;
+  padding: 0 8px 0 14px;
+  border-color: var(--color-fd-border);
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--color-fd-background) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 10px 30px rgb(28 25 48 / 0.16);
+}
+
+.island-link {
+  padding: 10px 13px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-fd-muted-foreground);
+  white-space: nowrap;
+}
+
+.island-link:hover {
+  background: var(--ld-soft);
+  color: var(--color-fd-foreground);
+}
+
+.island-icon {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 999px;
+  color: var(--color-fd-muted-foreground);
+}
+
+.island-icon:hover {
+  background: var(--ld-soft);
+  color: var(--color-fd-foreground);
+}
+
+.island-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  gap: 10px;
+  padding: 10px 10px 14px;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 24px;
+  background: var(--color-fd-popover);
+  box-shadow: 0 18px 40px rgb(28 25 48 / 0.22);
+}
+
+.island-menu-link {
+  padding: 13px 16px;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.island-menu-link:hover {
+  background: var(--ld-soft);
+}
+
+/* The editor mock in the hero: sized in container units so it scales as one picture. */
+.mock {
+  container-type: inline-size;
+}
+
+.mock-stage {
+  position: relative;
+  aspect-ratio: 16 / 9.4;
+  overflow: hidden;
+}
+
+.mock-stage > * {
+  position: absolute;
+}
+
+.mock-title {
+  left: 6%;
+  top: 16%;
+  font-size: 6.4cqw;
+  line-height: 1;
+}
+
+.mock-notes {
+  left: 5%;
+  top: 34%;
+  width: 37%;
+  height: 50%;
+  padding: 1.4cqw 2cqw;
+  font-size: 1.75cqw;
+  line-height: 3.1cqw;
+  background-image: linear-gradient(var(--color-fd-border) 1px, transparent 1px);
+  background-size: 100% 3.1cqw;
+  background-position: 0 3.1cqw;
+}
+
+.mock-notes-title {
+  font-size: 2cqw;
+}
+
+.mock-caret {
+  width: 0.25cqw;
+  height: 2cqw;
+  margin-left: 0.5cqw;
+  vertical-align: -0.4cqw;
+}
+
+@media (max-width: 600px) {
+  .mock-stage {
+    aspect-ratio: 4 / 3.5;
+  }
+  .mock-extra {
+    display: none;
+  }
+  .mock-title {
+    top: 8%;
+  }
+  .mock-notes {
+    left: 5%;
+    top: 30%;
+    width: 90%;
+    height: 62%;
+    padding: 6px 18px;
+    font-size: 14px;
+    line-height: 28px;
+    background-size: 100% 28px;
+    background-position: 0 34px;
+  }
+  .mock-notes-title {
+    font-size: 16px;
+  }
+  .mock-caret {
+    width: 2px;
+    height: 16px;
+    vertical-align: -3px;
+  }
+}
+
+@keyframes ld-sweep {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+@keyframes ld-float {
+  50% {
+    transform: translateY(-8px) rotate(var(--r, 0deg));
+  }
+}
+
+@keyframes ld-draw {
+  from {
+    stroke-dashoffset: var(--len, 200);
+  }
+}
+
+@keyframes ld-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.ld-sweep {
+  animation: ld-sweep 1s ease-out 0.3s backwards;
+}
+
+.ld-float {
+  animation: ld-float 5.5s ease-in-out infinite;
+}
+
+.ld-draw {
+  stroke-dasharray: var(--len, 200);
+  animation: ld-draw 1.6s ease-out 0.4s backwards;
+}
+
+.ld-blink {
+  animation: ld-blink 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ld-sweep,
+  .ld-float,
+  .ld-draw,
+  .ld-blink {
+    animation: none;
+  }
+  .island {
+    transition: none;
+  }
+  .ld-lift,
+  .ld-lift:hover {
+    transition: none;
+    transform: none;
+  }
+}
