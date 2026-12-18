@@ -7,15 +7,14 @@ import { Hero } from '@/components/home/hero';
 import { homeDescription, JsonLd } from '@/components/home/json-ld';
 import { OpenSource } from '@/components/home/open-source';
 import { Pages } from '@/components/home/pages';
+import { shareMetadata } from '@/lib/metadata';
 
 const title = 'Devella: handwritten notes canvas for the web';
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description: homeDescription,
-  alternates: { canonical: '/' },
-  openGraph: { title, description: homeDescription, url: '/' },
-  twitter: { card: 'summary', title, description: homeDescription },
+  ...shareMetadata({ title, description: homeDescription, url: '/' }),
 };
 
 export default function HomePage() {

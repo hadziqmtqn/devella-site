@@ -10,6 +10,7 @@ import { createRelativeLink } from 'fumadocs-ui/mdx';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/components/mdx';
+import { shareMetadata } from '@/lib/metadata';
 import { gitConfig } from '@/lib/shared';
 import { source } from '@/lib/source';
 
@@ -53,8 +54,10 @@ export async function generateMetadata(props: PageProps<'/docs/[[...slug]]'>): P
   const page = source.getPage(params.slug);
   if (!page) notFound();
 
+  const { title, description } = page.data;
   return {
-    title: page.data.title,
-    description: page.data.description,
+    title,
+    description,
+    ...shareMetadata({ title, description, url: page.url, type: 'article' }),
   };
 }
