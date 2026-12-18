@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- The site's Open Graph image (1200 × 630), rendered to public/og-image.png by render.mjs.
+     It uses the bundled fonts in app/fonts, so nothing loads from the internet. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face { font-family: 'Patrick Hand', cursive; src: url('../../app/fonts/patrick-hand.woff2'); }
+      @font-face { font-family: 'Caveat', cursive; src: url('../../app/fonts/caveat.woff2'); font-weight: 400 700; }
+      @font-face { font-family: 'Playpen Sans'; src: url('../../app/fonts/playpen-sans-400.woff2'); font-weight: 400; }
+      @font-face { font-family: 'Playpen Sans'; src: url('../../app/fonts/playpen-sans-600.woff2'); font-weight: 600; }
+
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1200px; height: 630px; }
+      body {
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at center, rgb(43 40 64 / 0.18) 1.4px, transparent 1.8px) 0 0 / 26px 26px,
+          #fbf8f1;
+        color: #2b2840;
+        font-family: 'Playpen Sans', sans-serif;
+      }
+      .copy { position: absolute; left: 80px; top: 78px; width: 640px; }
+      .brand { display: flex; align-items: center; gap: 18px; }
+      .brand img { width: 64px; height: 64px; }
+      .brand span { font-family: 'Patrick Hand', cursive; font-size: 52px; line-height: 1; }
+      .kicker { margin-top: 44px; font-family: 'Caveat', cursive; font-weight: 700; font-size: 36px; color: #b8285a; }
+      h1 { margin-top: 10px; font-size: 64px; font-weight: 600; line-height: 1.16; letter-spacing: -0.01em; }
+      mark {
+        background: linear-gradient(transparent 60%, rgb(214 58 114 / 0.2) 60%, rgb(214 58 114 / 0.2) 94%, transparent 94%);
+        color: inherit;
+        padding: 0 4px;
+      }
+      .sub { margin-top: 26px; font-size: 25px; line-height: 1.45; color: #5d5a70; }
+      .url { position: absolute; left: 80px; bottom: 56px; font-size: 22px; color: #5d5a70; }
+
+      .page {
+        position: absolute; right: 72px; top: 92px; width: 352px; height: 440px;
+        background: repeating-linear-gradient(to bottom, transparent 0 39px, rgb(120 150 200 / 0.32) 39px 40px) 0 70px / 100% calc(100% - 70px) no-repeat, #fff;
+        border-radius: 14px;
+        box-shadow: 0 18px 48px rgb(28 25 48 / 0.14), 0 2px 6px rgb(28 25 48 / 0.06);
+        transform: rotate(2.5deg);
+        font-family: 'Patrick Hand', cursive;
+        padding: 26px 30px;
+      }
+      .page h2 { font-family: 'Caveat', cursive; font-weight: 700; font-size: 40px; line-height: 1; color: #2b2840; }
+      .page ul { list-style: none; padding: 0; margin-top: 50px; font-size: 27px; line-height: 40px; }
+      .page li::before { content: '☐ '; color: #b8285a; }
+      .page li.done { text-decoration: line-through; color: #8a879a; }
+      .page li.done::before { content: '☑ '; }
+      .sticky {
+        position: absolute; left: -44px; bottom: 30px; width: 196px; padding: 22px 18px 20px;
+        background: #ffe58f; font-size: 26px; line-height: 1.2; transform: rotate(-6deg);
+        box-shadow: 0 10px 24px rgb(28 25 48 / 0.16);
+      }
+      .tape {
+        position: absolute; top: -18px; left: 50%; width: 150px; height: 38px; margin-left: -75px;
+        background:
+          linear-gradient(to bottom, rgb(255 255 255 / 0.28), transparent 45%, rgb(0 0 0 / 0.06)),
+          repeating-linear-gradient(-55deg, rgb(255 255 255 / 0.24) 0 3px, transparent 3px 8px),
+          rgb(255 120 170 / 0.72);
+        clip-path: polygon(0 0, 100% 0, 96% 12%, 100% 25%, 96% 37%, 100% 50%, 96% 62%, 100% 75%, 96% 87%, 100% 100%, 0 100%, 4% 87%, 0 75%, 4% 62%, 0 50%, 4% 37%, 0 25%, 4% 12%);
+        transform: rotate(-4deg);
+      }
+      .sticky .tape { width: 110px; margin-left: -55px; top: -16px; background:
+          linear-gradient(to bottom, rgb(255 255 255 / 0.28), transparent 45%, rgb(0 0 0 / 0.06)),
+          repeating-linear-gradient(-55deg, rgb(255 255 255 / 0.24) 0 3px, transparent 3px 8px),
+          rgb(120 200 180 / 0.75); transform: rotate(5deg); }
+    </style>
+  </head>
+  <body>
+    <div class="copy">
+      <div class="brand"><img src="../../app/icon.svg" alt="" /><span>Devella</span></div>
+      <p class="kicker">aesthetic notes canvas</p>
+      <h1>Neat, <mark>handwritten notes</mark> on any page</h1>
+      <p class="sub">Type and it looks handwritten. Web component and React, MIT licensed.</p>
+    </div>
+    <p class="url">devella.bekenweb.com</p>
+
+    <div class="page">
+      <div class="tape"></div>
+      <h2>Cell biology - week 3</h2>
+      <ul>
+        <li class="done">Read chapter 4</li>
+        <li>Label the cell diagram</li>
+        <li>Mitosis flash cards</li>
+        <li>Lab report draft</li>
+      </ul>
+      <div class="sticky"><div class="tape"></div>Quiz on Friday!</div>
+    </div>
+  </body>
+</html>

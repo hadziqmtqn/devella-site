@@ -197,3 +197,22 @@ for (const path of ['/', '/docs/getting-started', '/docs/live-example']) {
     expect([...hosts]).toEqual([new URL(page.url()).host]);
   });
 }
+
+test('pages carry share tags, an Open Graph image and a favicon', async ({ page, request }) => {
+  for (const path of ['/', '/docs/getting-started']) {
+    await page.goto(path);
+    const meta = (selector: string) => page.locator(selector).first().getAttribute('content');
+    const image = await meta('meta[property="og:image"]');
+    expect(image).toBe('https://devella.bekenweb.com/og-image.png');
+    expect(await meta('meta[property="og:title"]')).toBeTruthy();
+    expect(await meta('meta[property="og:description"]')).toBeTruthy();
+    expect(await meta('meta[property="og:url"]')).toBe(
+      `https://devella.bekenweb.com${path === '/' ? '' : path}`,
+    );
+    expect(await meta('meta[name="twitter:card"]')).toBe('summary_large_image');
+    await expect(page.locator('link[rel="icon"]')).toHaveCount(1);
+  }
+  const png = await request.get('/og-image.png');
+  expect(png.ok()).toBe(true);
+  expect(png.headers()['content-type']).toBe('image/png');
+});
