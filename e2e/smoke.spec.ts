@@ -216,3 +216,16 @@ test('pages carry share tags, an Open Graph image and a favicon', async ({ page,
   expect(png.ok()).toBe(true);
   expect(png.headers()['content-type']).toBe('image/png');
 });
+
+test('from the keyboard, Tab reaches "Try the canvas" before the editor', async ({ page }) => {
+  await page.goto('/');
+  const hero = page.getByTestId('live-canvas');
+  await expect(hero).toHaveAttribute('data-ready', 'true');
+  await page.locator('main section').first().getByRole('link', { name: 'GitHub' }).focus();
+  await page.keyboard.press('Tab');
+  const activate = hero.getByRole('button', { name: 'Try the canvas' });
+  await expect(activate).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(activate).toHaveCount(0);
+  await expect(hero.locator('devella-canvas')).toBeFocused();
+});
