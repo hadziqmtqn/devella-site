@@ -159,12 +159,13 @@ export const roadmap: { title: string; color: string; items: string[] }[] = [
       'The notebook editor: text, notes, to-dos, tables, shapes, lines and the pen',
       'Notebook pages, covers, and export to PNG, JPG and PDF',
       'A web component, a React component and these docs',
+      'A first beta on npm, and a live canvas on this page and in the docs',
     ],
   },
   {
     title: 'Next',
     color: '#e0a526',
-    items: ['Publish 0.1.0 on npm', 'A live canvas on this page and in the docs'],
+    items: ['The stable 0.1.0 on npm, after the beta has been tried'],
   },
   {
     title: 'Later',
@@ -207,7 +208,7 @@ export const faq: { question: string; answer: string }[] = [
   {
     question: 'Is it ready for production?',
     answer:
-      'Devella is young: 0.1.0 is its first release, and the API can still change before 1.0. The roadmap shows what is done and what comes next.',
+      'Not yet. Devella is young: 0.1.0 is in beta, and the API can still change before 1.0. The roadmap shows what is done and what comes next.',
   },
 ];
 
