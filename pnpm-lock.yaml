@@ -185,6 +185,15 @@ importers:
 
   .:
     dependencies:
+      '@devella/core':
+        specifier: 0.1.0-beta.0
+        version: 0.1.0-beta.0
+      '@devella/react':
+        specifier: 0.1.0-beta.0
+        version: 0.1.0-beta.0(react@19.3.1)
+      '@devella/web':
+        specifier: 0.1.0-beta.0
+        version: 0.1.0-beta.0
       cn:
         specifier: ^0.5.2
         version: 0.5.2
@@ -345,6 +354,17 @@ packages:
     engines: {node: '>=14.21.3'}
     cpu: [x64]
     os: [win32]
+
+  '@devella/core@0.1.0-beta.0':
+    resolution: {integrity: sha512-IoCMlJhCH27KkfVb8P3jCGqAZ83OeqWRb3icYQtXDCaxs82ejStfa3zWoieC8kMtFHLCpgKwxMQ6J24AP7d3bw==}
+
+  '@devella/react@0.1.0-beta.0':
+    resolution: {integrity: sha512-P8WBHyi7MRlynRzK2Gpbx+8A0s6134TwZfUEt1ojeLeMXxJYPGAc64DjlkOh7dAQofGbSaQqQv5r+dJqbk4nIQ==}
+    peerDependencies:
+      react: '>=18.2.0'
+
+  '@devella/web@0.1.0-beta.0':
+    resolution: {integrity: sha512-hKZuT6jYFcPPWFinFqCajYsU7MxFPTA7rFP9bzPaEphtVjlAWpNpA5zsDQEJelgIwdlYQmiTACeMXyi61NoceA==}
 
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
@@ -840,6 +860,9 @@ packages:
   '@types/react@19.3.4':
     resolution: {integrity: sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==}
 
+  '@types/trusted-types@2.0.7':
+    resolution: {integrity: sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==}
+
   '@types/unist@2.0.11':
     resolution: {integrity: sha512-CmBKiL6NNo/OqgmMn95Fk9Whlp2mtvIv+KNpQKN2F4SjvrEesubTRWGYSg+BnWZOnlCaSTU1sMpsBOzgbYhnsA==}
 
@@ -1165,6 +1188,9 @@ packages:
 
   devlop@1.1.0:
     resolution: {integrity: sha512-RWmIqhcFf1lRYBvNmr7qTNuyCt/7/ns2jbpp1+PalgE/rDQcBT0fioSMUpJ93irlUhC5hrg4cYqe6U+0ImW0rA==}
+
+  dompurify@3.5.1:
+    resolution: {integrity: sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==}
 
   eastasianwidth@0.2.0:
     resolution: {integrity: sha512-I88TYZWc9XiYHRQ4/3c5rjjfgkjhLyW2luGIheGERbNQ6OY7yTybanSpDXZa8y7VUP9YmDcYa+eyq4ca7iLqWA==}
@@ -1751,6 +1777,9 @@ packages:
   path-to-regexp@3.3.0:
     resolution: {integrity: sha512-qyCH421YQPS2WFDxDjftfc1ZR5WKQzVzqsp4n9M2kQhVOo/ByahFoUNJfl58kOcEGfQ//7weFTDhm+ss8Ecxgw==}
 
+  perfect-freehand@1.2.3:
+    resolution: {integrity: sha512-bHZSfqDHGNlPpgH2yxXgPHlQSPpEbo+qg7li0M78J9vNAi2yjwLeA4x79BEQhX44lEWpCLSFCeRZwpw0niiXPA==}
+
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
 
@@ -1779,9 +1808,15 @@ packages:
   property-information@7.2.0:
     resolution: {integrity: sha512-IAtzIB6sUiWaJYrX9smp3V46pBGbBeLFRGdh25kg1334VcBlD8HzhPeNIWQH9zhGmo2itIe25EHt9dQP7G5hmg==}
 
+  quickselect@3.0.0:
+    resolution: {integrity: sha512-XdjUArbK4Bm5fLLvlm5KpTFOiOThgfWWI4axAZDWg4E/0mKdZyI9tNEfds27qCi1ze/vwTR16kvmmGhRra3c2g==}
+
   range-parser@1.2.0:
     resolution: {integrity: sha512-kA5WQoNVo4t9lNx2kQNFCxKeBl5IbbSNBl1M/tLkw9WCn+hxNBAW5Qh8gdhs63CJnhjJ2zQWFoqPJP2sK1AV5A==}
     engines: {node: '>= 0.6'}
+
+  rbush@4.0.1:
+    resolution: {integrity: sha512-IP0UpfeWQujYC8Jg162rMNc01Rf0gWMMAb2Uxus/Q0qOFw4lCcq6ZnQEZwUoJqWyUGJ9th7JjwI4yIWo+uvoAQ==}
 
   rc@1.2.8:
     resolution: {integrity: sha512-y3bGgqKj3QBdxLbLkomlohkvsA8gdAiUQlSBJnBhfn+BPxg4bc62d8TcBW15wavDfgexCgccckhcZvywyQYPOw==}
@@ -2156,6 +2191,22 @@ snapshots:
 
   '@biomejs/cli-win32-x64@2.6.11':
     optional: true
+
+  '@devella/core@0.1.0-beta.0':
+    dependencies:
+      perfect-freehand: 1.2.3
+      rbush: 4.0.1
+
+  '@devella/react@0.1.0-beta.0(react@19.3.1)':
+    dependencies:
+      '@devella/core': 0.1.0-beta.0
+      '@devella/web': 0.1.0-beta.0
+      react: 19.3.1
+
+  '@devella/web@0.1.0-beta.0':
+    dependencies:
+      '@devella/core': 0.1.0-beta.0
+      dompurify: 3.5.1
 
   '@emnapi/runtime@1.11.3':
     dependencies:
@@ -2543,6 +2594,9 @@ snapshots:
     dependencies:
       csstype: 3.2.4
 
+  '@types/trusted-types@2.0.7':
+    optional: true
+
   '@types/unist@2.0.11': {}
 
   '@types/unist@3.0.3': {}
@@ -2769,6 +2823,10 @@ snapshots:
   devlop@1.1.0:
     dependencies:
       dequal: 2.0.3
+
+  dompurify@3.5.1:
+    optionalDependencies:
+      '@types/trusted-types': 2.0.7
 
   eastasianwidth@0.2.0: {}
 
@@ -3596,6 +3654,8 @@ snapshots:
 
   path-to-regexp@3.3.0: {}
 
+  perfect-freehand@1.2.3: {}
+
   picocolors@1.1.1: {}
 
   picomatch@4.0.7: {}
@@ -3620,7 +3680,13 @@ snapshots:
 
   property-information@7.2.0: {}
 
+  quickselect@3.0.0: {}
+
   range-parser@1.2.0: {}
+
+  rbush@4.0.1:
+    dependencies:
+      quickselect: 3.0.0
 
   rc@1.2.8:
     dependencies:

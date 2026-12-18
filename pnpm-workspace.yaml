@@ -1,0 +1,4 @@
+# pnpm waits a day before installing a version that was just published. Devella's own packages
+# are exempt, so the site can follow a release as soon as it is on npm.
+minimumReleaseAgeExclude:
+  - "@devella/*"
