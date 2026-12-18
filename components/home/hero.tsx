@@ -1,6 +1,8 @@
+import type { Document } from '@devella/core';
 import { devellaRepo, playgroundUrl } from '@/lib/shared';
 import { worksWith } from './data';
 import { EditorMock } from './editor-mock';
+import sampleDocument from './sample-document.json';
 import { Button, Icon } from './ui';
 
 export function Hero() {
@@ -44,7 +46,7 @@ export function Hero() {
               GitHub
             </Button>
           </div>
-          <EditorMock />
+          <EditorMock live={sampleDocument as unknown as Document} />
         </div>
       </section>
 

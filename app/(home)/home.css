@@ -184,8 +184,15 @@ html:has(.landing) {
   overflow: hidden;
 }
 
-.mock-stage > * {
+.mock-stage > *,
+.mock-picture > * {
   position: absolute;
+}
+
+/* The picture and the live canvas both fill the stage. */
+.mock-picture,
+.mock-live {
+  inset: 0;
 }
 
 .mock-title {

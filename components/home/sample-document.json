@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 2,
+  "id": "doc_landing_sample",
+  "title": "Biology notes",
+  "layout": {
+    "mode": "free",
+    "notebookGap": 48
+  },
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "canvas": {
+    "color": null,
+    "template": "grid"
+  },
+  "sheets": [
+    {
+      "id": "sh_pu00lug2g2r3",
+      "name": "Page 1",
+      "x": 0,
+      "y": 0,
+      "width": 1123,
+      "height": 794,
+      "size": "a4",
+      "orientation": "landscape",
+      "paper": {
+        "color": "#fffdf9",
+        "template": "lined",
+        "spacing": 32,
+        "lineColor": "#d6e0ef"
+      },
+      "order": 0
+    }
+  ],
+  "elements": [
+    {
+      "id": "el_fs8hf3yewdv2",
+      "type": "text",
+      "parentId": "sh_pu00lug2g2r3",
+      "x": 90,
+      "y": 74.4,
+      "rotation": 0,
+      "z": 1,
+      "locked": false,
+      "text": "Cell biology - week 3",
+      "style": {
+        "font": "Caveat",
+        "fontSize": 44,
+        "color": "auto",
+        "align": "left",
+        "lineHeight": 1.3
+      },
+      "width": 40,
+      "autoWidth": true
+    },
+    {
+      "id": "el_dvwj2jdutmzi",
+      "type": "note",
+      "parentId": "sh_pu00lug2g2r3",
+      "x": 736,
+      "y": 126,
+      "rotation": 0,
+      "z": 2,
+      "locked": false,
+      "text": "Quiz on Friday! Mitochondria is the powerhouse of the cell",
+      "style": {
+        "font": "Patrick Hand",
+        "fontSize": 24,
+        "color": "auto",
+        "align": "left",
+        "lineHeight": 1.3
+      },
+      "width": 230,
+      "minHeight": 160,
+      "color": "#fff2b8",
+      "padding": 18,
+      "pinned": false
+    },
+    {
+      "id": "el_alkqj0v5b7fz",
+      "type": "todo",
+      "parentId": "sh_pu00lug2g2r3",
+      "x": 70,
+      "y": 180,
+      "rotation": 0,
+      "z": 3,
+      "locked": false,
+      "title": "This week",
+      "items": [
+        {
+          "text": "Read chapter 4",
+          "done": true
+        },
+        {
+          "text": "Redo the cell diagram",
+          "done": false
+        },
+        {
+          "text": "Flashcards for organelles",
+          "done": false
+        }
+      ],
+      "width": 280,
+      "color": "#ffffff",
+      "style": {
+        "font": "Patrick Hand",
+        "fontSize": 24,
+        "color": "auto",
+        "align": "left",
+        "lineHeight": 1.3
+      },
+      "checkStyle": "bullet"
+    },
+    {
+      "id": "el_b5fcgw3x0enx",
+      "type": "sticker",
+      "name": "star",
+      "parentId": "sh_pu00lug2g2r3",
+      "x": 950,
+      "y": 630,
+      "rotation": 0,
+      "z": 4,
+      "locked": false,
+      "width": 100,
+      "height": 100
+    }
+  ],
+  "assets": {}
+}

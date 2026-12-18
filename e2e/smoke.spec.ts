@@ -38,6 +38,31 @@ test('the landing page has one h1, named sections and FAQ data', async ({ page }
   expect(JSON.parse(jsonLd ?? '[]')[1].mainEntity).toHaveLength(7);
 });
 
+test('the hero canvas lets the page scroll until it is clicked, then takes typing', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const hero = page.getByTestId('live-canvas');
+  await expect(hero).toHaveAttribute('data-ready', 'true');
+  await expect(hero.locator('devella-canvas')).toContainText('Cell biology - week 3');
+  await hero.scrollIntoViewIfNeeded();
+  const box = await hero.boundingBox();
+  if (!box) throw new Error('the hero canvas has no box');
+  const before = await page.evaluate(() => window.scrollY);
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 3);
+  await page.mouse.wheel(0, 200);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before);
+
+  await hero.getByRole('button', { name: 'Try the canvas' }).click();
+  await expect(hero.getByRole('button', { name: 'Try the canvas' })).toHaveCount(0);
+  await hero.getByRole('button', { name: 'Text', exact: true }).click();
+  const area = await hero.boundingBox();
+  if (!area) throw new Error('the hero canvas has no box');
+  await page.mouse.click(area.x + area.width * 0.6, area.y + area.height * 0.55);
+  await page.keyboard.type('Typed on the landing page');
+  await expect(hero.locator('devella-canvas')).toContainText('Typed on the landing page');
+});
+
 test('the landing header turns into a pill when the page scrolls', async ({ page }) => {
   await page.goto('/');
   const header = page.locator('#nd-nav');
