@@ -3,8 +3,8 @@ title: Keyboard shortcuts
 description: Every key and gesture the editor understands.
 ---
 
-<Callout title="Coming with 0.1.0">
-  This page is generated from the editor's own shortcut list (`shortcutGroups()` in `@devella/core`), so it never lists a key the editor does not have. It switches on once 0.1.0 is published. Until then, open **⋯ → Keyboard shortcuts** in the [playground](https://play.devella.bekenweb.com).
-</Callout>
+import { ShortcutTables } from '@/components/shortcut-tables';
 
-Single keys pick tools when nothing is being typed: for example **V** select, **T** text, **N** sticky note, **P** pen and **H** highlighter. Ctrl (⌘ on a Mac) + Z undoes, and Ctrl/Cmd + F finds text on the canvas.
+This list is generated from the editor itself (`shortcutGroups()` in `@devella/core`), the same list its **⋯ → Keyboard shortcuts** dialog shows. Single keys pick tools when nothing is being typed.
+
+<ShortcutTables />

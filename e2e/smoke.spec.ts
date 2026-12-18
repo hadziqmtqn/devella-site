@@ -112,6 +112,7 @@ test('every page in the sidebar opens', async ({ page }) => {
   const titles = [
     'Getting started',
     'React',
+    'Live example',
     'Options',
     'Saving documents',
     'Editor API',
@@ -138,12 +139,36 @@ test('the install command switches package manager', async ({ page }) => {
   await expect(page.getByText('bun add @devella/web')).toBeVisible();
 });
 
-for (const path of ['/', '/docs/getting-started']) {
+test("the shortcuts page lists the editor's keys for each platform", async ({ page }) => {
+  await page.goto('/docs/keyboard-shortcuts');
+  for (const name of ['Tools', 'Editing', 'Canvas', 'Writing']) {
+    await expect(page.getByRole('heading', { level: 3, name }).first()).toBeVisible();
+  }
+  const redo = (panel: string) =>
+    page.getByRole('tabpanel', { name: panel }).getByRole('row', { name: /^\S.* Redo$/ });
+  await expect(redo('Windows and Linux')).toContainText('Ctrl + Shift + Z');
+  await page.getByRole('tab', { name: 'Mac' }).click();
+  await expect(redo('Mac')).toContainText('⌘ + ⇧ + Z');
+});
+
+test('the live example mounts a working canvas', async ({ page }) => {
+  await page.goto('/docs/live-example');
+  const canvas = page.getByTestId('live-canvas');
+  await expect(canvas.locator('devella-canvas')).toBeAttached();
+  await canvas.getByRole('button', { name: 'Text', exact: true }).click();
+  const box = await canvas.boundingBox();
+  if (!box) throw new Error('the canvas has no box');
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height * 0.6);
+  await page.keyboard.type('Hello from the docs');
+  await expect(canvas.locator('devella-canvas')).toContainText('Hello from the docs');
+});
+
+for (const path of ['/', '/docs/getting-started', '/docs/live-example']) {
   test(`${path} loads nothing from other hosts`, async ({ page }) => {
     const hosts = new Set<string>();
     page.on('request', (request) => hosts.add(new URL(request.url()).host));
     await page.goto(path);
     await page.waitForLoadState('networkidle');
-    expect([...hosts]).toEqual(['localhost:3000']);
+    expect([...hosts]).toEqual([new URL(page.url()).host]);
   });
 }

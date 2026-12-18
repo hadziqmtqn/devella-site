@@ -1,0 +1,22 @@
+---
+title: Live example
+description: A working canvas on this page, from the published @devella/react.
+---
+
+import { LiveCanvas } from '@/components/live-canvas';
+
+This is `<DevellaCanvas>` from `@devella/react`, installed from npm like in any app. Type, draw, add pages and export. Nothing is saved: reloading the page starts over.
+
+<LiveCanvas label="Devella canvas" className="h-[600px] max-h-[80vh]" />
+
+The code behind it:
+
+```tsx
+import { DevellaCanvas } from '@devella/react';
+
+export function Notes() {
+  return <DevellaCanvas theme="light" style={{ height: 600 }} />;
+}
+```
+
+For a full-page canvas that keeps its document, see [Getting started](/docs/getting-started). The [playground](https://play.devella.bekenweb.com) has a canvas that fills the whole window.
