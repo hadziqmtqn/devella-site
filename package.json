@@ -18,9 +18,9 @@
     "og-image": "node scripts/og-image/render.mjs"
   },
   "dependencies": {
-    "@devella/core": "0.1.0-beta.0",
-    "@devella/react": "0.1.0-beta.0",
-    "@devella/web": "0.1.0-beta.0",
+    "@devella/core": "0.1.0-beta.1",
+    "@devella/react": "0.1.0-beta.1",
+    "@devella/web": "0.1.0-beta.1",
     "cn": "^0.5.2",
     "fumadocs-core": "17.0.1",
     "fumadocs-mdx": "16.1.4",
