@@ -5,10 +5,12 @@
 // mounted the box shows `fallback` (for example a picture of the editor), so the page does not
 // jump and still shows something without JavaScript. It follows the site's light or dark theme.
 // With `activate`, the canvas sits behind a button until it is clicked or tapped, so scrolling
-// the page over it (wheel or finger) scrolls the page instead of panning the canvas.
+// the page over it (wheel or finger) scrolls the page instead of panning the canvas. Until then the
+// canvas is inert, so Tab reaches that button instead of walking through the editor's toolbar.
 import type { Document, Editor } from '@devella/core';
 import dynamic from 'next/dynamic';
 import { type ReactNode, useCallback, useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { cn } from '@/lib/cn';
 
 const DevellaCanvas = dynamic(
@@ -60,7 +62,10 @@ export function LiveCanvas({
       className={cn('not-prose overflow-hidden bg-fd-card', className)}
     >
       {!ready && fallback}
-      <div className={cn('size-full', !ready && fallback ? 'invisible absolute inset-0' : '')}>
+      <div
+        inert={!active}
+        className={cn('size-full', !ready && fallback ? 'invisible absolute inset-0' : '')}
+      >
         <DevellaCanvas
           ref={onEditor}
           document={initial}
@@ -71,9 +76,10 @@ export function LiveCanvas({
       {ready && !active && (
         <button
           type="button"
-          className="absolute inset-0 flex cursor-pointer items-end justify-center bg-transparent pb-[12%] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ld-brand"
+          className="absolute inset-0 z-10 flex cursor-pointer items-center justify-center bg-transparent focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ld-brand"
           onClick={() => {
-            setActive(true);
+            // Lift `inert` before focusing: an inert element can't take focus.
+            flushSync(() => setActive(true));
             editor?.focus();
           }}
         >
