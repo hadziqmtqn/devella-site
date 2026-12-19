@@ -186,14 +186,14 @@ importers:
   .:
     dependencies:
       '@devella/core':
-        specifier: 0.1.0-beta.1
-        version: 0.1.0-beta.1
+        specifier: 0.1.0
+        version: 0.1.0
       '@devella/react':
-        specifier: 0.1.0-beta.1
-        version: 0.1.0-beta.1(react@19.3.1)
+        specifier: 0.1.0
+        version: 0.1.0(react@19.3.1)
       '@devella/web':
-        specifier: 0.1.0-beta.1
-        version: 0.1.0-beta.1
+        specifier: 0.1.0
+        version: 0.1.0
       cn:
         specifier: ^0.5.2
         version: 0.5.2
@@ -355,16 +355,16 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@devella/core@0.1.0-beta.1':
-    resolution: {integrity: sha512-Zsgi39GR+4PzZIHnGSB8Pp97W33aN2Hi6BMWyt/cOhUexHJ6TqRMK8Fn3YiGrFDzga2qj4RRmKLbtgcweUX/iw==}
+  '@devella/core@0.1.0':
+    resolution: {integrity: sha512-VlDMBiaJv1wtMc4XoUXMtCm1Ovqs16YaXRwrK91byWCTqu//DJUZgrNfL2srVyzC25zovV+sRitJEHEoknqBmw==}
 
-  '@devella/react@0.1.0-beta.1':
-    resolution: {integrity: sha512-M1cdKNKKavIz1N5wjUg+2EPVQc5ya3AJQXm1sCOVLtu8upHUw+DBsq9VzLKqvelLZJsnj5ZdAlIr3EDV9IbSqw==}
+  '@devella/react@0.1.0':
+    resolution: {integrity: sha512-fotOOQP48K+zPAfL+SDwTYubT0usCGrr+b2MAMQqEkrdjTo4ZM/MX1cIgF1hZhPZuh0goz5yhNB2oXXICMx9cA==}
     peerDependencies:
       react: '>=18.2.0'
 
-  '@devella/web@0.1.0-beta.1':
-    resolution: {integrity: sha512-cG5AUMKh5JOh33LOGku+rysJDuUt+TRq5NMBMDBO/6YRDV6ODfTDNXTedRSyWlroZdPhsrntDVeqtvPnNDGI/w==}
+  '@devella/web@0.1.0':
+    resolution: {integrity: sha512-570i0BT8fqwbSYgjLFrzn1jIu1GbP0zyyHcsrkgJmbvozYFocGpDY453hdLzz9vA504KT9+INi7UzvjD9whFxg==}
 
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
@@ -2192,20 +2192,20 @@ snapshots:
   '@biomejs/cli-win32-x64@2.6.11':
     optional: true
 
-  '@devella/core@0.1.0-beta.1':
+  '@devella/core@0.1.0':
     dependencies:
       perfect-freehand: 1.2.3
       rbush: 4.0.1
 
-  '@devella/react@0.1.0-beta.1(react@19.3.1)':
+  '@devella/react@0.1.0(react@19.3.1)':
     dependencies:
-      '@devella/core': 0.1.0-beta.1
-      '@devella/web': 0.1.0-beta.1
+      '@devella/core': 0.1.0
+      '@devella/web': 0.1.0
       react: 19.3.1
 
-  '@devella/web@0.1.0-beta.1':
+  '@devella/web@0.1.0':
     dependencies:
-      '@devella/core': 0.1.0-beta.1
+      '@devella/core': 0.1.0
       dompurify: 3.5.1
 
   '@emnapi/runtime@1.11.3':
