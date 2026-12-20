@@ -1,6 +1,6 @@
 ---
 title: Saving documents
-description: Autosave in IndexedDB, your own storage, and portable .devella files.
+description: Autosave in IndexedDB, your own storage, portable .devella files, and what the built-in UI remembers.
 ---
 
 A Devella document is plain JSON. Save it however you like; the editor validates it, and migrates documents from older schema versions, when it loads them.
@@ -52,6 +52,39 @@ if (!result.ok) console.warn('Not a .devella file');
 ```
 
 Opening a file replaces the document. SVG pictures in it are sanitized again.
+
+## What the built-in UI remembers
+
+Besides the document, the built-in UI remembers a few things between visits: the stickers people keep with **Save as sticker**, the colors they used last, the theme they picked and the settings panel's state. By default these go in the page's `localStorage`, so they belong to one browser.
+
+To keep them elsewhere, such as with the user's account, pass `preferences` to `createEditor` from `@devella/core`. It takes any object with `getItem` and `setItem`, like `localStorage` itself:
+
+```js
+import { createEditor } from '@devella/core';
+
+const values = new Map(Object.entries(await loadPreferences()));
+const preferences = {
+  getItem: (key) => values.get(key) ?? null,
+  setItem(key, value) {
+    values.set(key, value);
+    savePreferences(Object.fromEntries(values)); // in the background
+  },
+};
+
+const editor = createEditor(container, { preferences });
+```
+
+Both are called synchronously and `setItem` must not throw: keep a copy in memory, as above, and write it out in the background. Editors given the same object share these, saved stickers included. The keys, each a string:
+
+| Key | |
+| --- | --- |
+| `devella-stickers-v1` | The saved stickers, JSON. |
+| `devella-recent-colors` | The colors used last in the tool strip and settings panel, JSON. |
+| `devella-theme` | The theme picked in the UI: `system`, `light` or `dark`. |
+| `devella-panel-pinned` | Whether the settings panel is pinned: `1` or `0`. |
+| `devella-colors-open` | Which color rows of the settings panel are unfolded, JSON. |
+
+`preferences` is an option of `createEditor` only; `<devella-canvas>` and `<DevellaCanvas>` use `localStorage`.
 
 ## Pictures and PDF
 
