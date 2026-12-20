@@ -23,7 +23,7 @@ description: Theme, fonts, the SVG sanitizer, and which parts of the built-in UI
 <devella-canvas theme="dark"></devella-canvas>
 ```
 
-Set in code, the theme wins over the choice the user made earlier in the built-in UI (which the browser keeps). Left out, that choice applies. Change it later with `canvas.editor.setTheme('light')`; listen for `devella-themechange` to follow it.
+Set in code, the theme wins over the choice the user made earlier in the built-in UI (which the browser keeps, or the [`preferences`](/docs/saving#what-the-built-in-ui-remembers) storage you give `createEditor`). Left out, that choice applies. Change it later with `canvas.editor.setTheme('light')`; listen for `devella-themechange` to follow it.
 
 ## Fonts
 
