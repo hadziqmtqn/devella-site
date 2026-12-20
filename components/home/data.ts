@@ -160,6 +160,7 @@ export const roadmap: { title: string; color: string; items: string[] }[] = [
       'Notebook pages, covers, and export to PNG, JPG and PDF',
       'A web component, a React component and these docs',
       'Version 0.1.0 on npm, and a live canvas on this page and in the docs',
+      'An Obsidian plugin, in the Community directory',
     ],
   },
   {
@@ -170,7 +171,7 @@ export const roadmap: { title: string; color: string; items: string[] }[] = [
   {
     title: 'Later',
     color: '#8a86a0',
-    items: ['An Obsidian plugin', 'A template gallery'],
+    items: ['A template gallery'],
   },
 ];
 
@@ -203,7 +204,7 @@ export const faq: { question: string; answer: string }[] = [
   {
     question: 'Does it work with Obsidian?',
     answer:
-      'Not yet. An Obsidian plugin is planned for later; it will keep notes as .devella.md files in your vault.',
+      'Yes. Devella for Obsidian is in the Community directory. Each notebook is a .devella.md file in your vault, and Obsidian’s search and backlinks see its words. It is in beta and tested on desktop.',
   },
   {
     question: 'Is it ready for production?',

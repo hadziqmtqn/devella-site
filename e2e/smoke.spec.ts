@@ -188,7 +188,7 @@ test('the live example mounts a working canvas', async ({ page }) => {
   await expect(canvas.locator('devella-canvas')).toContainText('Hello from the docs');
 });
 
-for (const path of ['/', '/docs/getting-started', '/docs/live-example']) {
+for (const path of ['/', '/docs/getting-started', '/docs/live-example', '/docs/obsidian']) {
   test(`${path} loads nothing from other hosts`, async ({ page }) => {
     const hosts = new Set<string>();
     page.on('request', (request) => hosts.add(new URL(request.url()).host));
@@ -197,6 +197,13 @@ for (const path of ['/', '/docs/getting-started', '/docs/live-example']) {
     expect([...hosts]).toEqual([new URL(page.url()).host]);
   });
 }
+
+test('the Obsidian page shows its picture', async ({ page }) => {
+  await page.goto('/docs/obsidian');
+  const picture = page.getByRole('img', { name: /Devella notebook open in Obsidian/ });
+  await expect(picture).toBeVisible();
+  expect(await picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(2400);
+});
 
 test('pages carry share tags, an Open Graph image and a favicon', async ({ page, request }) => {
   for (const path of ['/', '/docs/getting-started']) {
