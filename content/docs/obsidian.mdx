@@ -1,0 +1,85 @@
+---
+title: Obsidian
+description: "Devella for Obsidian: notebooks as .devella.md files in your vault."
+---
+
+Devella for Obsidian puts the same canvas inside your vault. Each notebook is one Markdown file whose name ends in `.devella.md`. Obsidian's search, backlinks and graph see the notebook's words.
+
+<img src="/images/obsidian-showcase.jpg" alt="A two-page Devella notebook open in Obsidian: a weekly plan with a sticky note, a to-do list, a timetable and the six handwriting fonts, next to biology notes with a labelled diagram, a table and sticky notes" width={2400} height={1351} className="rounded-lg" />
+
+<Callout title="Version 0.1.2">
+  The plugin is in beta and listed in Obsidian's [Community directory](https://community.obsidian.md/plugins/devella). It needs Obsidian 1.13 or later. It has been tested on desktop (macOS and Windows), not yet on mobile.
+</Callout>
+
+## Install
+
+**From the Community directory.** In Obsidian, open Settings → Community plugins → Browse, search for **Devella**, then install and enable it.
+
+**With BRAT.** To get betas as soon as they are released, install the [BRAT](https://obsidian.md/plugins?id=obsidian42-brat) plugin. Run its command **Add a beta plugin for testing** and enter `hadziqmtqn/devella-obsidian`.
+
+**By hand.** From the [latest release](https://github.com/hadziqmtqn/devella-obsidian/releases/latest), download `main.js`, `manifest.json` and `styles.css` into `<your vault>/.obsidian/plugins/devella/`. Then enable **Devella** in Settings → Community plugins.
+
+## Create a notebook
+
+There are three ways to make a notebook:
+
+- the pen icon in the ribbon
+- the command **Create new Devella notebook**
+- **Create new Devella notebook** in a folder's menu
+
+It is called `Untitled.devella.md`. From the ribbon or the command, it goes in the folder set in the plugin's settings. With no folder set, it goes where Obsidian puts new notes. From a folder's menu, it goes in that folder.
+
+Open a notebook like any note. A note whose frontmatter has `devella-plugin` opens as a canvas; other notes are not touched. Saving is automatic, a moment after each change and when the tab closes.
+
+To read or check the Markdown, use **Open as Markdown** in the tab's ⋯ menu, or the command **Switch between the Devella view and Markdown**.
+
+## The `.devella.md` file
+
+A notebook file has three parts:
+
+- **Frontmatter.** `devella-plugin: parsed` marks the note as a notebook. Keys you add yourself, such as `tags` and `aliases`, are kept when the plugin saves.
+- **Text.** The words of every block, page by page. `[[wikilinks]]` and `#tags` you type on the canvas link and tag the note like any other.
+- **Data.** The whole notebook as JSON, inside an Obsidian comment (`%% … %%`), so it does not show in Reading view.
+
+The JSON is the source of truth. The plugin writes the text part from it on every save, so editing the text by hand changes nothing. Without the plugin, the file still opens as an ordinary note.
+
+For a sample, download the notebook in the picture above, [`Study journal.devella.md`](https://github.com/hadziqmtqn/devella-obsidian/blob/main/docs/Study%20journal.devella.md), into your vault.
+
+## Images
+
+Insert a picture from the toolbar, or drop or paste it on the canvas. Like the web editor, the plugin scales the picture down to 2,560 px on the longest side and saves it as WebP, which drops EXIF data. The file goes in the attachment folder that Obsidian's settings choose for the note, named `devella-<id>.webp`.
+
+- The same picture is saved only once.
+- Moving or renaming the note keeps its pictures showing.
+- The plugin never deletes image files, so deleting a picture and undoing it is safe. Remove unused files yourself.
+
+## Embeds
+
+Write `![[Lecture.devella.md]]` in another note to show a picture of the notebook's first page. `![[Lecture.devella.md#Week 2]]` shows the page named Week 2.
+
+- Embeds work in Reading view, Live Preview and hover previews.
+- Clicking the picture opens the notebook. Ctrl/Cmd-click opens it in a new tab.
+- The picture is drawn again each time the notebook is saved.
+
+## Settings
+
+In Settings → Devella you choose:
+
+- the folder for new notebooks
+- the first page of a new notebook: no page, or blank, lined, grid, dotted, Cornell, daily or weekly paper, with its size and orientation
+- the font that new text, notes, to-do lists and tables start with
+- the theme: follow Obsidian's light or dark theme, or use the one picked in the canvas
+
+Saved stickers, recent colors and the settings panel's state are stored in the plugin's `data.json` in your vault. They are part of your backups, and they sync to your other devices when your sync includes plugin settings.
+
+## `.devella` files
+
+The command **Save notebook as .devella file** writes the portable ZIP (`doc.json` and the images) next to the note. To bring a notebook back, use **Open a .devella file** in the canvas menu: it replaces the notebook, and its images go into the vault. See [Saving documents](/docs/saving#devella-files).
+
+## Privacy
+
+- **No network.** The plugin makes no network requests. The handwriting fonts are bundled inside it.
+- **No telemetry.** The plugin collects nothing.
+- **Watermark.** The canvas and every export show a small "made with Devella" mark in the bottom-right corner. It cannot be turned off.
+
+The plugin is open source under the MIT License: [hadziqmtqn/devella-obsidian](https://github.com/hadziqmtqn/devella-obsidian).
