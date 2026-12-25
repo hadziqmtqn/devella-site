@@ -55,7 +55,7 @@ Opening a file replaces the document. SVG pictures in it are sanitized again.
 
 ## What the built-in UI remembers
 
-Besides the document, the built-in UI remembers a few things between visits: the stickers people keep with **Save as sticker**, the colors they used last, the theme they picked and the settings panel's state. By default these go in the page's `localStorage`, so they belong to one browser.
+Besides the document, the built-in UI remembers a few things between visits: the stickers people keep with **Save as sticker**, the colors they used last, the theme they picked, the settings panel's state, and whether they turned on an online icon search. By default these go in the page's `localStorage`, so they belong to one browser.
 
 To keep them elsewhere, such as with the user's account, pass `preferences` to `createEditor` from `@devella/core`. It takes any object with `getItem` and `setItem`, like `localStorage` itself:
 
@@ -83,8 +83,28 @@ Both are called synchronously and `setItem` must not throw: keep a copy in memor
 | `devella-theme` | The theme picked in the UI: `system`, `light` or `dark`. |
 | `devella-panel-pinned` | Whether the settings panel is pinned: `1` or `0`. |
 | `devella-colors-open` | Which color rows of the settings panel are unfolded, JSON. |
+| `devella.library.online.<id>` | Whether an online icon source is on in the Library: `on` or `off`. For the [Iconify search](/docs/iconify), `<id>` is `iconify`. |
 
 `preferences` is an option of `createEditor` only; `<devella-canvas>` and `<DevellaCanvas>` use `localStorage`.
+
+The icon packs people make are kept apart from these. See [People's own packs](/docs/library#peoples-own-packs).
+
+## Exported files
+
+The Export dialog and **Save as .devella file** download their files through the browser. Set `fileSaver` to put them somewhere else, or when your app runs in a web view that ignores downloads:
+
+```js
+canvas.fileSaver = async (file) => {
+  // Your app's own function. It writes "notes 1.png" when there is a "notes.png" already.
+  await saveUnderFreeName(file.name, await file.arrayBuffer());
+};
+```
+
+It is also a prop of `<DevellaCanvas>` and an option of `createEditor`. It gets a `File` and may return a promise. Once the promise resolves, the Export dialog closes, or **Save as .devella file** says that the file is saved. When it rejects, the editor says that the file could not be saved, and the Export dialog stays open to try again.
+
+Do not replace an older file: names repeat, for example when someone exports a page twice. Two saves can also run at the same time.
+
+`editor.export()` and `editor.exportArchive()` give you the file directly, so they do not call `fileSaver`.
 
 ## Pictures and PDF
 

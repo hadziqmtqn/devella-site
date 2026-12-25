@@ -50,6 +50,12 @@ Tools: `select`, `lasso`, `hand`, `text`, `note`, `rect`, `ellipse`, `diamond`, 
 | `moveElements(dx, dy, ids?)` | Moves them by that much. |
 | `lockElements(ids?)` / `unlockElements(ids?)` | Locked elements can be selected but not moved or resized. |
 
+## Icons
+
+`registerIconPack(pack)` puts an icon pack in the Library, `searchIcons(query)` searches the packs, and `insertIcon(pack, name)` places an icon. See [Library](/docs/library#from-code) for these and the rest.
+
+`setImageSize(size, ids?)` sizes pictures to `size` px on their longest side, and `setImageTint(color, ids?)` colors the ones drawn in a single color.
+
 ## The view
 
 | Method | |
@@ -60,6 +66,7 @@ Tools: `select`, `lasso`, `hand`, `text`, `note`, `rect`, `ellipse`, `diamond`, 
 | `zoomToSheet(id)` | Fits page `id` on screen. |
 | `centerOn(ids)` | Pans so the elements are centred, keeping the zoom. |
 | `getViewport()` / `setViewport(viewport)` | Pan and zoom: `screen = world × zoom + (x, y)`. |
+| `getUiInsets()` / `setUiInsets(insets)` | The [room for your own bars](/docs/options#room-for-your-own-bars) that the built-in UI keeps clear. |
 
 ## Pages
 

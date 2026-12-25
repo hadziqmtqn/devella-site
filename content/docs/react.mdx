@@ -47,15 +47,18 @@ The component renders a `<div>` that the editor fills, so give it a size. Passin
 | `theme` | `system` (default), `light` or `dark`. |
 | `fonts` | Extra fonts, or replacements for bundled ones. |
 | `svgSanitizer` | Cleans imported SVG files; DOMPurify by default, and it cannot be turned off. |
+| `fileSaver` | Saves the files the built-in UI makes, instead of downloading them. See [Saving documents](/docs/saving#exported-files). |
 | `toolbar` | `false` hides the whole built-in UI. |
-| `ui` | Hides parts of the built-in UI, for example `{ zoom: false }`. |
+| `ui` | Hides parts of the built-in UI, for example `{ zoom: false }`, or makes room for your own bars. See [Options](/docs/options#built-in-ui). |
 | `className`, `style`, `id` | Set on the wrapping `<div>`. |
 
-Changing `toolbar` or `ui` rebuilds the editor with the current document, so undo history starts over. The other props are applied as they change, without remounting.
+Changing `toolbar` or `ui` rebuilds the editor with the current document, so undo history starts over. The other props, and `ui.insets`, are applied as they change, without remounting.
 
 ## Callbacks
 
 `onReady(editor)`, `onChange({ document, origin })`, `onThemeChange`, `onSelectionChange`, `onToolChange`, `onViewportChange`, and for autosave `onRestore`, `onSave` and `onAutosaveError`. The latest callback is always called; changing one does not re-subscribe anything.
+
+`onReady` runs again when a change of `toolbar` or `ui` rebuilt the editor. Register [icon packs](/docs/library#icon-packs) and the [Iconify search](/docs/iconify) from it, so the new editor has them too.
 
 ## Server rendering
 
