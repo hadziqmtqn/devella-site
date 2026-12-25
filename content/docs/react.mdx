@@ -60,6 +60,43 @@ Changing `toolbar` or `ui` rebuilds the editor with the current document, so und
 
 `onReady` runs again when a change of `toolbar` or `ui` rebuilt the editor. Register [icon packs](/docs/library#icon-packs) and the [Iconify search](/docs/iconify) from it, so the new editor has them too.
 
+`onChange` is called once a burst of edits is over: 250 ms after the last one, or at once when the user [leaves the canvas](/docs/saving#when-a-change-is-sent). So the last edit reaches you before your own click handler runs.
+
+### Before an unmount
+
+After an unmount `onChange` is not called any more, because your code may be showing another note by then. An edit from the last 250 ms is therefore lost when your code unmounts the component without the user leaving the canvas first: from a timer, at the end of a request, at a plain key such as Escape, or when the user goes back in the browser. To keep it, save the document before you unmount:
+
+```js
+save(editor.current.getDocument());
+```
+
+`autosave` stores the last edit either way.
+
+## Several notes
+
+Give each note a component of its own, with its own state and a `key`:
+
+```jsx
+function Note({ id }) {
+  const [document, setDocument] = useState(() => load(id));
+
+  return (
+    <DevellaCanvas
+      document={document}
+      onChange={(event) => {
+        setDocument(event.document);
+        save(id, event.document);
+      }}
+      style={{ height: '100vh' }}
+    />
+  );
+}
+
+<Note key={id} id={id} />;
+```
+
+`onChange` then always saves to the note it came from, also while you are loading the next one. Without the `key` all notes share one canvas. When your code then switches notes without the user leaving the canvas first, an edit from the last 250 ms is lost, or saved in the next note if `toolbar` or `ui` changes in the same render.
+
 ## Server rendering
 
 On the server the component renders only its empty `<div>`. The custom element is defined and the editor mounted in the browser, after hydration. The package is marked `'use client'`, so you can import it from Next.js server components without a dynamic import.

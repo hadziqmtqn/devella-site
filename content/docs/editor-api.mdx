@@ -113,7 +113,7 @@ stop();
 
 | Event | Fires |
 | --- | --- |
-| `change` | After a burst of changes, `changeDelay` ms (250 by default) after the last one. Save from here. |
+| `change` | After a burst of changes: `changeDelay` ms (250 by default) after the last one, or at once when the user [leaves the canvas](/docs/saving#when-a-change-is-sent). Save from here. |
 | `selectionchange` | When the selection changes, at once. |
 | `toolchange` | When the tool changes (`setTool`, a key, or back to select after placing a block). |
 | `viewport` | At most once per frame, after a pan or zoom. |
