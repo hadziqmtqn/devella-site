@@ -204,7 +204,7 @@ export const faq: { question: string; answer: string }[] = [
   {
     question: 'Does it work with Obsidian?',
     answer:
-      'Yes. Devella for Obsidian is in the Community directory. Each notebook is a .devella.md file in your vault, and Obsidian’s search and backlinks see its words. It is in beta and tested on desktop.',
+      'Yes. Devella for Obsidian is in the Community directory. Each notebook is a .devella.md file in your vault, and Obsidian’s search and backlinks see its words. It is in beta: tested on desktop, and its main parts on one Android phone. iPhone and iPad have not been tested yet.',
   },
   {
     question: 'Is it ready for production?',
