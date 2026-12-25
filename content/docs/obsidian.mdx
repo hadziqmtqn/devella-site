@@ -7,8 +7,8 @@ Devella for Obsidian puts the same canvas inside your vault. Each notebook is on
 
 <img src="/images/obsidian-showcase.jpg" alt="A two-page Devella notebook open in Obsidian: a weekly plan with a sticky note, a to-do list, a timetable and the six handwriting fonts, next to biology notes with a labelled diagram, a table and sticky notes" width={2400} height={1351} className="rounded-lg" />
 
-<Callout title="Version 0.1.2">
-  The plugin is in beta and listed in Obsidian's [Community directory](https://community.obsidian.md/plugins/devella). It needs Obsidian 1.13 or later. It has been tested on desktop (macOS and Windows), not yet on mobile.
+<Callout title="Version 0.1.6">
+  The plugin is in beta and listed in Obsidian's [Community directory](https://community.obsidian.md/plugins/devella). It needs Obsidian 1.13 or later. It has been tested on desktop (macOS and Windows). On Android, the main parts have been tested on one phone. iPhone and iPad have not been tested yet.
 </Callout>
 
 ## Install
@@ -29,7 +29,7 @@ There are three ways to make a notebook:
 
 It is called `Untitled.devella.md`. From the ribbon or the command, it goes in the folder set in the plugin's settings. With no folder set, it goes where Obsidian puts new notes. From a folder's menu, it goes in that folder.
 
-Open a notebook like any note. A note whose frontmatter has `devella-plugin` opens as a canvas; other notes are not touched. Saving is automatic, a moment after each change and when the tab closes.
+Open a notebook like any note. A note whose frontmatter has `devella-plugin` opens as a canvas; other notes are not touched. Saving is automatic: a moment after each change, and when you open another note in the tab, close it or quit Obsidian.
 
 To read or check the Markdown, use **Open as Markdown** in the tab's ⋯ menu, or the command **Switch between the Devella view and Markdown**.
 
@@ -53,6 +53,25 @@ Insert a picture from the toolbar, or drop or paste it on the canvas. Like the w
 - Moving or renaming the note keeps its pictures showing.
 - The plugin never deletes image files, so deleting a picture and undoing it is safe. Remove unused files yourself.
 
+## Icons
+
+Open the Library from the toolbar with Insert → Library. It searches the [Lucide](https://lucide.dev) icons (ISC License) that come with Obsidian, so nothing is downloaded. Click an icon to add it, or drag it onto the page. The icon is copied into the attachment folder like any other picture, so it stays when the Library changes.
+
+### Your own icon packs
+
+Make a pack in the Library from SVG files, a folder or a ZIP. Or right-click a vault folder that has SVG files and choose **Create Devella icon pack**.
+
+- A pack takes up to 2,000 icons, each of 256 KB at most.
+- The pack holds cleaned copies, without scripts, event handlers and outside links. Your SVG files stay as they are.
+- Packs are JSON files in your vault, in the folder `Devella icon packs` or the one you set, so they sync and are backed up with it. With Obsidian Sync, turn on syncing of all other file types.
+- Removing a pack moves its file to the trash. Icons already placed stay.
+
+### Online search
+
+The Library can also search [Iconify](https://iconify.design), which gathers open-source icon sets. This is off until you turn on **Search icons online** in the plugin's settings, and the Library asks once more before the first search. [Privacy](#privacy) says what is sent.
+
+Each icon set has its own license, shown with the icon. Only sets whose license allows commercial use without share-alike terms are searched. Icons whose license asks for it are marked "Credit the author".
+
 ## Embeds
 
 Write `![[Lecture.devella.md]]` in another note to show a picture of the notebook's first page. `![[Lecture.devella.md#Week 2]]` shows the page named Week 2.
@@ -60,6 +79,28 @@ Write `![[Lecture.devella.md]]` in another note to show a picture of the noteboo
 - Embeds work in Reading view, Live Preview and hover previews.
 - Clicking the picture opens the notebook. Ctrl/Cmd-click opens it in a new tab.
 - The picture is drawn again each time the notebook is saved.
+
+## Exports
+
+**Export** on the canvas makes a PNG, JPG or PDF of a page, all pages, the selected blocks or the whole canvas. All pages as PNG or JPG come as one ZIP. On desktop and on Android, the file goes into your vault next to the note, and a message says where.
+
+- The file is named after the note: page 1 of `Trip.devella.md` becomes `Trip-page-1.png`.
+- When the name is taken, the new file gets a number. An older file is never replaced.
+- Obsidian's file explorer lists ZIP and `.devella` files only when Obsidian is set to show files of every type, in Settings → Files and links.
+
+## `.devella` files
+
+A `.devella` file is the portable ZIP of a notebook (`doc.json` and the images). To write one next to the note, use the command **Save notebook as .devella file**, or right-click (on a touch screen, long-press) an empty part of the canvas and choose **Save as .devella file**.
+
+To bring a notebook back, choose **Open .devella file…** in the same menu. It replaces the notebook you have open, and its images go into the vault. See [Saving documents](/docs/saving#devella-files).
+
+## On a phone
+
+Obsidian has a bar of its own at the bottom of a phone's screen, so the canvas tucks its zoom bar away behind a small tab at the left edge. Tap the tab to open the bar, which also has **Show all**, reading mode and **Canvas background**. A tap on the canvas tucks it away again.
+
+**Export** is in the canvas's own ⋯ menu. One finger uses the picked tool, and two fingers zoom and pan; see [Touch and pen](/docs/browser-support#touch-and-pen).
+
+The main parts have been tested on one phone with Android 10. iPhone, iPad, Android tablets and a stylus have not been tested yet.
 
 ## Settings
 
@@ -69,16 +110,14 @@ In Settings → Devella you choose:
 - the first page of a new notebook: no page, or blank, lined, grid, dotted, Cornell, daily or weekly paper, with its size and orientation
 - the font that new text, notes, to-do lists and tables start with
 - the theme: follow Obsidian's light or dark theme, or use the one picked in the canvas
+- the folder for icon packs
+- whether the Library can search icons online, which is off by default
 
 Saved stickers, recent colors and the settings panel's state are stored in the plugin's `data.json` in your vault. They are part of your backups, and they sync to your other devices when your sync includes plugin settings.
 
-## `.devella` files
-
-The command **Save notebook as .devella file** writes the portable ZIP (`doc.json` and the images) next to the note. To bring a notebook back, use **Open a .devella file** in the canvas menu: it replaces the notebook, and its images go into the vault. See [Saving documents](/docs/saving#devella-files).
-
 ## Privacy
 
-- **No network.** The plugin makes no network requests. The handwriting fonts are bundled inside it.
+- **No network use, unless you turn on the online icon search.** The handwriting fonts are bundled inside the plugin, and the Lucide icons come from Obsidian. Once you have turned on **Search icons online** in the settings and confirmed it in the Library, the words you search for in the Library are sent to `api.iconify.design`. That site also sees your IP address, as any website does. Nothing from your notes is sent. You can turn the search off again in the Library or in the settings.
 - **No telemetry.** The plugin collects nothing.
 - **Watermark.** The canvas and every export show a small "made with Devella" mark in the bottom-right corner. It cannot be turned off.
 
