@@ -186,14 +186,14 @@ importers:
   .:
     dependencies:
       '@devella/core':
-        specifier: 0.1.2
-        version: 0.1.2
+        specifier: 0.1.5
+        version: 0.1.5
       '@devella/react':
-        specifier: 0.1.2
-        version: 0.1.2(react@19.3.1)
+        specifier: 0.1.5
+        version: 0.1.5(react@19.3.1)
       '@devella/web':
-        specifier: 0.1.2
-        version: 0.1.2
+        specifier: 0.1.5
+        version: 0.1.5
       cn:
         specifier: ^0.5.2
         version: 0.5.2
@@ -219,6 +219,9 @@ importers:
       '@biomejs/biome':
         specifier: ^2.6.9
         version: 2.6.11
+      '@devella/icons-iconify':
+        specifier: 0.1.5
+        version: 0.1.5
       '@playwright/test':
         specifier: ^1.65.1
         version: 1.66.0
@@ -355,16 +358,19 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@devella/core@0.1.2':
-    resolution: {integrity: sha512-SposKxmSDfZU0W7LMf9DUmFTmE5XyIHfJCqIkliRmpFRp+DUxXALh24R8FfCNKUisgM6DrnnE91Y9uaOvUIA5w==}
+  '@devella/core@0.1.5':
+    resolution: {integrity: sha512-jugk1JU7Re6AVnHxzR3rGv92zdvO1QiuS6R7ISvrHaTfwm9x2TidkepLyruQ3vwhEzaO6iwWXiCzK1JUEliQJA==}
 
-  '@devella/react@0.1.2':
-    resolution: {integrity: sha512-n0duWght4/2ZLMIW8vxOoiysHVuQ4i8Dza7qaSl6Ree4KMhP3Ei5V1XEHk6k3QKPKP0C0vbfy7jQq+63aHAKjA==}
+  '@devella/icons-iconify@0.1.5':
+    resolution: {integrity: sha512-FE4sJ38Bv6sfml4xfLGBBnl7t4ylZXwFbQwhP9lNZPzhJghmgmKhTXA0XEjOMYS2VMUaGCxhqexC0zCyjZGOYw==}
+
+  '@devella/react@0.1.5':
+    resolution: {integrity: sha512-c33kkEetzS+5k76VBB9SrRgH9kaK01yQ5AkAHg5YSUukz71Q/4mz5i+gbJllLnLbHu4Gy/QWvzM0SYbHdfkIhg==}
     peerDependencies:
       react: '>=18.2.0'
 
-  '@devella/web@0.1.2':
-    resolution: {integrity: sha512-+hpr54inRQFY8dYUnUe+qZKnp2B+uUubHSPUuIZYIcIEFsCknXTCbbPcAJMlDaAH9I+K8Yj/Au0JnkpEDZS3pA==}
+  '@devella/web@0.1.5':
+    resolution: {integrity: sha512-xl2FIea7CSRjSmeWlv6EIsODe/lRJEmBtYesCy2if7lYcs0HpYY1qzkzLrfx1MSELn1EnoEpuCL/C2fAHTUBAA==}
 
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
@@ -2192,20 +2198,24 @@ snapshots:
   '@biomejs/cli-win32-x64@2.6.11':
     optional: true
 
-  '@devella/core@0.1.2':
+  '@devella/core@0.1.5':
     dependencies:
       perfect-freehand: 1.2.3
       rbush: 4.0.1
 
-  '@devella/react@0.1.2(react@19.3.1)':
+  '@devella/icons-iconify@0.1.5':
     dependencies:
-      '@devella/core': 0.1.2
-      '@devella/web': 0.1.2
+      '@devella/core': 0.1.5
+
+  '@devella/react@0.1.5(react@19.3.1)':
+    dependencies:
+      '@devella/core': 0.1.5
+      '@devella/web': 0.1.5
       react: 19.3.1
 
-  '@devella/web@0.1.2':
+  '@devella/web@0.1.5':
     dependencies:
-      '@devella/core': 0.1.2
+      '@devella/core': 0.1.5
       dompurify: 3.5.1
 
   '@emnapi/runtime@1.11.3':

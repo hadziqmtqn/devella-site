@@ -1,0 +1,201 @@
+---
+title: Library
+description: The panel of icons and pictures. Register icon packs, let people make their own, and keep each icon's license.
+---
+
+The Library is a panel of icons and pictures that opens with Insert → Library. It has three tabs:
+
+- **Icons**: the icon packs you register, and the packs people make from their own SVG files.
+- **Logos**: the packs you register as logos.
+- **My assets**: the pictures and icons already in the document, to place again.
+
+People search, then click an icon to add it in the middle of the screen, or drag it onto the page. While an icon is selected, its quick settings have the sizes 32, 48 and 64.
+
+Devella bundles no icons, so Icons and Logos are empty until you register a pack or add a source such as the [Iconify search](/docs/iconify). To turn the Library off, set [`ui: { library: false }`](/docs/options#built-in-ui). In 0.1.5 the Insert menu then still lists it, marked "Coming soon".
+
+## Icon packs
+
+A pack is an object in the [IconifyJSON](https://iconify.design/docs/types/iconify-json.html) format. Every Iconify icon set is on npm in this format, as `@iconify-json/<set>`:
+
+```bash
+npm install @iconify-json/lucide @iconify-json/logos
+```
+
+```js
+import '@devella/web';
+import lucide from '@iconify-json/lucide/icons.json';
+import lucideInfo from '@iconify-json/lucide/info.json';
+import logos from '@iconify-json/logos/icons.json';
+import logosInfo from '@iconify-json/logos/info.json';
+
+const { editor } = document.querySelector('devella-canvas');
+
+editor.registerIconPack({ ...lucide, info: lucideInfo });
+// Shown under the Logos tab
+editor.registerIconPack({ ...logos, info: logosInfo }, { kind: 'logos' });
+```
+
+<Callout title="Pass the info along" type="warn">
+  In these packages `icons.json` has only the drawings. The set's name, author and license are in `info.json`. Without it the Library cannot show the license, and placed icons do not keep it.
+</Callout>
+
+The packs become part of your app, so nothing is downloaded from elsewhere. Some are large: Logos is about 9 MB. Load a large pack on its own, after the canvas is on the page:
+
+```js
+const [{ default: icons }, { default: info }] = await Promise.all([
+  import('@iconify-json/logos/icons.json'),
+  import('@iconify-json/logos/info.json'),
+]);
+editor.registerIconPack({ ...icons, info }, { kind: 'logos' });
+```
+
+Packs belong to one editor. An element you take off the page and put back has a new editor, so register them again. In React, use `onReady`, which also runs when the editor is rebuilt:
+
+```jsx
+<DevellaCanvas
+  onReady={(editor) => {
+    editor.registerIconPack({ ...lucide, info: lucideInfo });
+  }}
+/>
+```
+
+A pack with the same prefix as one already there replaces it. An object that is not a usable pack throws an `IconPackError`.
+
+## What a placed icon keeps
+
+A placed icon is cleaned with the [SVG sanitizer](/docs/options#svg-sanitizer), copied into the asset store and added as a picture, in one undo step. The document no longer needs the pack: remove it, and the icon stays.
+
+The icon's entry in the document's `assets` says where it came from:
+
+```js
+const { assets } = editor.getDocument();
+const icons = Object.values(assets).flatMap((asset) => asset.source ?? []);
+// [{ pack: 'lucide', icon: 'sun', version: '', license: 'ISC' }]
+```
+
+| Field | |
+| --- | --- |
+| `pack` | The set's prefix, such as `lucide`. |
+| `icon` | The icon's name in the set. |
+| `version` | The set's version. Empty when the pack's `info` does not give one, as with Lucide and many other `@iconify-json` packages. |
+| `license` | The license's SPDX id, or its title. Empty when the pack has no `info`. |
+
+### Color
+
+Icons drawn in one color that they leave open (`currentColor`), such as Lucide's, take the automatic ink: dark on paper, light on a dark canvas. People can pick another color under **Tint** in the settings. From code:
+
+```js
+editor.setImageTint('#2f6fde'); // the selected icons
+editor.setImageTint('auto'); // the automatic ink again
+```
+
+Icons with colors of their own, such as most logos, keep them.
+
+## Icon licenses
+
+Each icon set comes with its own license, and it applies to your product and to what people make with it. Check it before you ship a pack. Most sets are under MIT, Apache 2.0, ISC or CC BY, but some:
+
+- ask you to credit the author (CC BY)
+- ask that adapted work keeps the same license (CC BY-SA, GPL)
+- do not allow commercial use (CC BY-NC)
+
+The Library shows the set and license of the icon under the pointer. To credit authors, list the icons a document uses with the code above.
+
+## People's own packs
+
+At the bottom of the Icons tab, **Your icon packs** makes a pack from SVG files, a ZIP or a folder. Dropping them on the panel does the same. People name the pack, and can rename or remove it later. Removing a pack leaves the icons already placed.
+
+- Each SVG goes through the SVG sanitizer first. Its file name becomes the icon's name.
+- Icons in one color follow the ink, like those of other packs.
+- A pack takes up to 2,000 icons, each of 256 KB at most. A ZIP can be up to 32 MB.
+
+`<devella-canvas>` and `<DevellaCanvas>` keep these packs in the browser, in the IndexedDB database `devella-icon-packs`. Every canvas on your site shares them.
+
+### Keep them elsewhere
+
+To keep the packs somewhere else, such as with the user's account, mount the editor with `createEditor` from `@devella/core` and pass `iconPacks`. The other options here are what `<devella-canvas>` uses:
+
+```js
+import { createEditor } from '@devella/core';
+import {
+  browserClipboard,
+  defaultSvgSanitizer,
+  imageWorker,
+  indexedDbAssets,
+} from '@devella/web';
+
+const iconPacks = {
+  list: () => api.listPackPrefixes(),
+  get: (prefix) => api.loadPack(prefix),
+  put: (pack) => api.savePack(pack.prefix, pack),
+  delete: (prefix) => api.deletePack(prefix),
+};
+
+const editor = createEditor(container, {
+  iconPacks,
+  svgSanitizer: defaultSvgSanitizer,
+  assets: indexedDbAssets(),
+  imageProcessor: imageWorker(),
+  clipboard: browserClipboard(),
+});
+```
+
+| Method | |
+| --- | --- |
+| `list()` | Resolves to the prefixes of the packs kept. |
+| `get(prefix)` | Resolves to the pack as it was put, or `undefined`. |
+| `put(pack)` | Keeps the pack under `pack.prefix`, and replaces one there. |
+| `delete(prefix)` | Removes the pack. |
+| `onChange(listener)` | Optional. Calls `listener` with a pack's prefix after that pack changed, wherever that came from, and returns a function that stops it. Open editors then read the pack again. Without it, packs are read once, when an editor mounts. |
+
+Without `iconPacks`, `createEditor` keeps the packs people make until the editor is gone.
+
+## From code
+
+| Method | |
+| --- | --- |
+| `registerIconPack(pack, { kind })` | Adds a pack under `icons` (default) or `logos`, and returns its name, license and number of icons. |
+| `unregisterIconPack(prefix)` | Takes a pack out of the Library. |
+| `getIconPacks()` | The packs registered, people's own included (`own: true`). |
+| `searchIcons(query, { kind, pack, offset, limit })` | Searches the registered packs, not online sources. Returns `{ icons, total }`, with at most 120 icons unless you set `limit`. |
+| `getIconPreview(pack, name)` | The icon as SVG text, not sanitized. Show it only in an `<img>`. |
+| `insertIcon(pack, name, { at })` | Places an icon, in the middle of the screen or centered on `at`. Resolves to the new block's id, or `null`. |
+| `makeIconPack(files, { name })` | Makes a pack from SVG files and ZIPs. Resolves to `{ pack, problems, saved }`; `problems` lists the files left out, and why. |
+| `renameIconPack(prefix, name)` / `removeIconPack(prefix)` | For the packs people made. |
+
+```js
+const { icons } = editor.searchIcons('sun', { limit: 1 });
+if (icons[0]) await editor.insertIcon(icons[0].pack, icons[0].name);
+```
+
+## A source of your own
+
+A source brings icons from somewhere else, such as your company's icon service. The Library lists it under the packs while there is something in the search field:
+
+```js
+const remove = editor.registerIconSource({
+  id: 'brand',
+  label: 'Brand icons',
+  online: 'icons.example.com',
+  async search(query, { signal, kind }) {
+    const url = `https://icons.example.com/search?q=${encodeURIComponent(query)}&kind=${kind}`;
+    const found = await (await fetch(url, { signal })).json();
+    return found.map((icon) => ({
+      id: icon.id,
+      name: icon.name,
+      set: 'Brand icons',
+      license: icon.license,
+      preview: icon.svg,
+    }));
+  },
+  async load(item, { signal }) {
+    return (await fetch(`https://icons.example.com/${item.id}.svg`, { signal })).text();
+  },
+});
+```
+
+`search` gives the results and `load` the SVG of the icon someone places, which is then cleaned and copied like any other. `kind` is the tab that asks: `icons` or `logos`.
+
+With `online` set to the host you ask, the source stays off until the user turns it on in the Library, which first says where searches go. After that it is searched shortly after they stop typing. Without `online`, it has a search button instead. Set `online` for anything that sends the search over the network.
+
+[`@devella/icons-iconify`](/docs/iconify) is a source like this for Iconify.

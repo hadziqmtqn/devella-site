@@ -1,3 +1,4 @@
+import { DEFAULT_LICENSES } from '@devella/icons-iconify';
 import { expect, test } from '@playwright/test';
 
 test('the landing page links to the docs, the playground and GitHub', async ({ page }) => {
@@ -139,6 +140,8 @@ test('every page in the sidebar opens', async ({ page }) => {
     'React',
     'Live example',
     'Options',
+    'Library',
+    'Iconify search',
     'Saving documents',
     'Editor API',
     'Keyboard shortcuts',
@@ -188,7 +191,19 @@ test('the live example mounts a working canvas', async ({ page }) => {
   await expect(canvas.locator('devella-canvas')).toContainText('Hello from the docs');
 });
 
-for (const path of ['/', '/docs/getting-started', '/docs/live-example', '/docs/obsidian']) {
+test('the Iconify page lists the licenses the package allows by default', async ({ page }) => {
+  await page.goto('/docs/iconify');
+  const list = page.getByRole('paragraph').filter({ hasText: 'Apache-2.0' });
+  await expect(list.locator('code')).toHaveText([...DEFAULT_LICENSES]);
+});
+
+for (const path of [
+  '/',
+  '/docs/getting-started',
+  '/docs/live-example',
+  '/docs/iconify',
+  '/docs/obsidian',
+]) {
   test(`${path} loads nothing from other hosts`, async ({ page }) => {
     const hosts = new Set<string>();
     page.on('request', (request) => hosts.add(new URL(request.url()).host));

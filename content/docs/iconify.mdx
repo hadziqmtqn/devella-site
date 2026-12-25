@@ -1,0 +1,94 @@
+---
+title: Iconify search
+description: Let people search open-source icons online from the Library, only in the icon sets whose license you allow.
+---
+
+`@devella/icons-iconify` adds an online search to the [Library](/docs/library). It searches [Iconify](https://iconify.design), which gathers more than 200,000 open-source icons in over 200 sets. Each icon people place is copied into the document, so documents never depend on Iconify afterwards.
+
+To ship a few icon sets with your app and search them without a network, register them as [icon packs](/docs/library#icon-packs) instead. You can use both.
+
+## Install
+
+```bash
+npm install @devella/icons-iconify
+```
+
+## Usage
+
+```js
+import '@devella/web';
+import { registerIconify } from '@devella/icons-iconify';
+
+const { editor } = document.querySelector('devella-canvas');
+registerIconify(editor);
+```
+
+In React, use `onReady`:
+
+```jsx
+<DevellaCanvas onReady={(editor) => registerIconify(editor)} />
+```
+
+`registerIconify` returns a function that takes the search out again. No other Devella package loads this one: calling `registerIconify` is how you opt in.
+
+## What people see
+
+The search is off at first. When someone types in the Library's search field, an **Iconify** section says that searches are sent to `api.iconify.design` and that each icon set has its own license. **Turn on Iconify** starts the search, and **Turn off** stops it.
+
+The choice is remembered with the rest of [what the built-in UI remembers](/docs/saving#what-the-built-in-ui-remembers).
+
+Sets in Iconify's Logos and Programming categories are searched from the Logos tab, and all other sets from the Icons tab. The line at the bottom of the panel shows the set and license of the icon under the pointer. For a CC BY icon it adds "Credit the author".
+
+## Network use
+
+- **Before it is turned on**, nothing is requested, neither when you call `registerIconify` nor when the editor loads.
+- **After that**, a search starts shortly after someone stops typing. It asks the API for the list of sets (once), for the matches, and for the drawings of the icons found, one request per set.
+- **What is sent** is the search text, the ids of the sets you allow, and the names of the icons found. Nothing from the document is sent. The API's server also sees the visitor's IP address, as any website does.
+
+If your site has a Content Security Policy, allow the API in `connect-src`: `https://api.iconify.design`, or your own `apiHost`.
+
+## Licenses
+
+Each Iconify set has its own license. Only sets under one of these are searched by default:
+
+`MIT`, `Apache-2.0`, `ISC`, `BSD-2-Clause`, `BSD-3-Clause`, `CC0-1.0`, `Unlicense`, `CC-BY-3.0`, `CC-BY-4.0`, `OFL-1.1`
+
+They allow commercial use and do not ask that adapted work keeps the same license. Sets under any other license, or with none stated, are never searched, shown or placed. That leaves out share-alike licenses (CC BY-SA, GPL) and those that do not allow commercial use (CC BY-NC).
+
+<Callout title="The licenses are yours to check" type="warn">
+  Each icon keeps the license of its set in your product and in what people make with it. Check a license before you add it to the list, and credit the authors of CC BY icons where you use them.
+</Callout>
+
+Every placed icon keeps its set and license in the document. See [What a placed icon keeps](/docs/library#what-a-placed-icon-keeps) to list them.
+
+## Options
+
+```js
+import { DEFAULT_LICENSES, registerIconify } from '@devella/icons-iconify';
+
+registerIconify(editor, {
+  apiHost: 'https://icons.example.com',
+  licenses: [...DEFAULT_LICENSES, 'CC-BY-SA-4.0'],
+  sets: { allow: ['lucide', 'tabler', 'logos'] },
+  limit: 96,
+});
+```
+
+| Option | Default | |
+| --- | --- | --- |
+| `apiHost` | `https://api.iconify.design` | The [Iconify API](https://iconify.design/docs/api/) to ask. |
+| `licenses` | `DEFAULT_LICENSES` | SPDX ids of the licenses whose sets may be searched. This replaces the list above, so spread `DEFAULT_LICENSES` to add to it. |
+| `sets.allow` | All listed sets | Only these sets, by prefix. A set must still have an allowed license. Naming a set also brings in one that Iconify hides or marks as unmaintained. |
+| `sets.block` | None | Never these sets. |
+| `limit` | `64` | Results per search, 32 to 999. |
+| `id` | `iconify` | The source's id. |
+| `label` | `Iconify` | The name the Library shows. |
+| `fetch` | The global `fetch` | Used for every request, for example to add a header. |
+
+### Your own server
+
+The Iconify API is open source, and you can [host it yourself](https://iconify.design/docs/api/hosting.html), for an intranet or to keep searches in house. Set `apiHost` to its address. The Library then names your host when it asks people to turn the search on.
+
+### In your own UI
+
+With the built-in UI off, use `editor.searchIconSource('iconify', query)` and `editor.insertSourceIcon('iconify', item)`. They ask the API at once: the question before the first search belongs to the built-in Library, so ask it yourself.

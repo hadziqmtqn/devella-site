@@ -12,10 +12,11 @@ description: Theme, fonts, the SVG sanitizer, and which parts of the built-in UI
 | `document` | property | A saved document to show. It is validated and migrated from older schema versions; undo history starts over. |
 | `fonts` | property | Extra fonts, or replacements for bundled ones. |
 | `svgSanitizer` | property | Cleans imported SVG files. |
+| `fileSaver` | property | Saves the files the built-in UI makes, instead of downloading them. See [Saving documents](/docs/saving#exported-files). |
 | `toolbar` | property | `false` hides the whole built-in UI. |
-| `ui` | property | Hides parts of the built-in UI. |
+| `ui` | property | Hides parts of the built-in UI, tucks the zoom bar away, or makes room for your own bars. |
 
-`toolbar` and `ui` are read when the element joins the page, so set them before you add it. In React, changing them rebuilds the editor with the current document.
+`toolbar` and `ui` are read when the element joins the page, so set them before you add it. In React, changing them rebuilds the editor with the current document. `ui.insets` is the exception: it applies at once, without a rebuild.
 
 ## Theme
 
@@ -64,12 +65,13 @@ document.body.append(canvas);
 | --- | --- |
 | `tools` | The tool toolbar, top centre (bottom on narrow screens). |
 | `history` | Undo and Redo at the end of the toolbar. |
-| `zoom` | The zoom bar, bottom-left. |
+| `zoom` | The zoom bar, bottom-left. `'collapsed'` [tucks it into the edge](#a-zoom-bar-that-waits-at-the-edge). |
 | `reading` | Reading mode's book button and its Previous / Next bar. `enterReadingMode()` still works without it. |
 | `contextMenu` | The context menu: right click, long press, or Shift + F10. Without it the browser's own menu opens. |
 | `pages` | The Pages panel (thumbnails and outline), its button, and the page indicator. |
 | `brand` | The Devella wordmark and the document's title, top-left. |
 | `more` | The More (⋯) menu, top-right: Keyboard shortcuts and Clear all elements. |
+| `library` | The [Library](/docs/library) panel of icons and pictures, opened with Insert → Library. |
 | `find` | The find bar, Ctrl/Cmd + F. Without it the browser's own find keeps the key. |
 | `bubble` | The quick-settings bubble next to the selected blocks. |
 | `formatBubble` | The format bubble over words selected while typing, with its link box. |
@@ -77,6 +79,38 @@ document.body.append(canvas);
 | `settings` | The full settings panel, opened from ⋯, Ctrl/Cmd + \ or the context menu. |
 | `export` | The Export button and dialog. `editor.export()` still works without it. |
 
+### A zoom bar that waits at the edge
+
+On a phone, or in an app with a bar of its own at the bottom, the zoom bar can start tucked into the left edge behind a small tab:
+
+```js
+// Before the element joins the page
+canvas.ui = { zoom: 'collapsed' };
+```
+
+A press on the tab opens the bar. A press outside the bar, or Esc while the focus is in it, tucks it away again.
+
+### Room for your own bars
+
+If your app draws a bar over an edge of the canvas, say how much room it takes, in CSS pixels. The toolbar, panels, menus and the watermark move in by that much. The canvas still fills its box, so notes show under a translucent bar. Exports do not change.
+
+```js
+canvas.ui = { insets: { bottom: 56 } };
+
+// Later, when the bar changes or goes away
+canvas.editor.setUiInsets({ bottom: 0 });
+```
+
+The edges are `top`, `right`, `bottom` and `left`. Each call replaces the insets set before, and an edge you leave out is 0.
+
+The system's safe areas, such as the home indicator on iPhone, are added to the insets. They are 0 unless your page asks to be drawn under the system's bars:
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+```
+
+Add `safeArea: false` to the insets when they already count the safe area, or when the canvas does not reach the edges of the screen.
+
 ## Watermark
 
-The canvas and every export carry a small Devella watermark at the bottom-right. It cannot be turned off through options.
+The canvas and every export carry a small Devella watermark at the bottom-right. It cannot be turned off through options. `ui.insets` moves it in from its corner, never out of the canvas.
