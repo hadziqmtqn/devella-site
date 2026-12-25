@@ -32,9 +32,22 @@ canvas.addEventListener('devella-change', (event) => {
 });
 ```
 
-`devella-change` fires once after a burst of edits (250 ms of quiet by default). `origin` is `user`, `api` or `undo`. The document in the event is frozen; copy it with `structuredClone` if you want to change it.
+`origin` is `user`, `api` or `undo`. The document in the event is frozen; copy it with `structuredClone` if you want to change it.
 
 Setting `document` replaces what is shown and starts undo history over.
+
+### When a change is sent
+
+`devella-change` fires once a burst of edits is over: 250 ms after the last one, or at once when the user leaves the canvas. Leaving means pressing something outside it, moving the focus out of it, or using a shortcut with Ctrl, Cmd or Alt. So when your click handler opens another document, the last edit has already been sent.
+
+Other ways to move on do not count: a plain key such as Escape, the browser's Back button, or your own code from a timer or at the end of a request. On a Mac, neither does Option with a letter, because that types a symbol. If your code then sets another `document` within 250 ms of an edit, that edit is not sent. Save the current document first:
+
+```js
+saveToServer(canvas.editor.getDocument());
+canvas.document = nextDocument;
+```
+
+When `<devella-canvas>` is taken out of the page, it sends the last edit itself. In React, `<DevellaCanvas>` does not: see [Before an unmount](/docs/react#before-an-unmount).
 
 ## Images
 
