@@ -33,7 +33,7 @@ Content-Security-Policy:
 | --- | --- | --- |
 | `style-src` | `'unsafe-inline'`, and no nonce or hash next to it, because they turn it off | The toolbar and panels lose their layout. |
 | `img-src` | `blob:` and `data:` | Pictures and the Library's icons stay empty, and exports fail. |
-| `worker-src` | `blob:` | Pictures cannot be imported, and once someone has tried twice, exports no longer finish. Exports are also slower on phones. |
+| `worker-src` | `blob:` | Pictures cannot be imported, and [a message says so](/docs/editor-api#pictures-that-could-not-be-imported). Exports are slower on phones. |
 | `font-src` | The site the fonts come from | Text on the canvas shows in another font. |
 | `connect-src` | The site the fonts come from | Exports show text in another font. |
 

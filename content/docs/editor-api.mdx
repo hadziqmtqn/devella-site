@@ -98,6 +98,44 @@ const file = await editor.export({ format: 'pdf', scope: 'pages' });
 
 For `.devella` files, see [Saving documents](/docs/saving#devella-files).
 
+## Pictures
+
+```js
+const { ids, failed, skipped } = await editor.insertImages(files, { at: { x: 200, y: 100 } });
+```
+
+| Method | |
+| --- | --- |
+| `insertImages(files, options?)` | Imports up to 12 PNG, JPEG, WebP, GIF or SVG files as picture blocks, around the world point `at` or the middle of the screen. |
+| `pickImages(options?)` | Opens the system file picker and imports what the user picks. With `replace`, a picture's id, one file takes its place. |
+| `replaceImage(id, file)` | Shows `file` in picture `id`, which keeps its place and width. Resolves to `false` when it could not. |
+
+`insertImages` resolves to the new blocks' `ids`, the files that `failed` with their `name` and `problem`, and in `skipped` how many files were of another format or past the 12.
+
+### Pictures that could not be imported
+
+When a picture from the file picker, a drop, a paste, Replace or the Library does not go in, the built-in UI shows a short message. The `imageproblem` event tells your code, also with `toolbar: false`:
+
+```js
+editor.on('imageproblem', ({ files }) => {
+  for (const { name, problem } of files) {
+    console.log(name, problem); // notes.pdf format
+  }
+});
+```
+
+It fires once per import that left files out. `replaceImage`, `insertIcon` and `insertSourceIcon` fire it too. `insertImages` does not, because you get its result.
+
+| `problem` | Why |
+| --- | --- |
+| `format` | Not PNG, JPEG, WebP, GIF or SVG. |
+| `limit` | Past the 12 files one import takes. |
+| `unreadable` | The file could not be read, and may be damaged. |
+| `svg-unusable` | Nothing to show was left of the SVG once it was cleaned. |
+| `no-sanitizer` | An SVG, in an editor without an [SVG sanitizer](/docs/options#svg-sanitizer). |
+| `no-processor` | Nothing on this page can process pictures; the file may be fine. The page needs HTTPS (or localhost), and `worker-src blob:` if it has a [Content Security Policy](/docs/browser-support#content-security-policy). |
+| `not-stored` | The asset store could not keep the file, for example because it is full. |
+
 ## Theme
 
 `getTheme()`, `setTheme('system' | 'light' | 'dark')`, and `getResolvedTheme()` for the tone it gives now (`light` or `dark`).
@@ -121,6 +159,7 @@ stop();
 | `readingchange` | When reading mode starts, shows another page, or stops (with `null`). |
 | `activity` | When typing in a block starts or ends, or a drag on the canvas starts or ends. |
 | `contextmenu` | When the user asks for a context menu. With `toolbar: false`, show your own from here. |
+| `imageproblem` | When an import left files out, with [each file's name and the reason](#pictures-that-could-not-be-imported). |
 
 `<devella-canvas>` also dispatches DOM events for the common ones: `devella-change` and `devella-themechange`, plus the autosave events.
 
