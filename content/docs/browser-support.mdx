@@ -1,6 +1,6 @@
 ---
 title: Browser support
-description: Which browsers Devella runs in.
+description: Which browsers Devella runs in, and what a Content Security Policy has to allow.
 ---
 
 Support is defined per browser engine. A browser built on one of these engines is supported when its engine version meets the minimum.
@@ -16,3 +16,25 @@ Every change is tested in Chromium, Firefox and WebKit before it is merged. Bugs
 ## Touch and pen
 
 On a touch screen one finger uses the picked tool, like a stylus, and two fingers zoom and pan in any tool. The Hand tool pans with one finger. A long press opens the context menu.
+
+## Content Security Policy
+
+If your site sends a Content Security Policy, it has to allow a few things for the canvas. This policy is enough when the packages and their fonts come from your own site:
+
+```txt
+Content-Security-Policy:
+  default-src 'self';
+  style-src 'self' 'unsafe-inline';
+  img-src 'self' blob: data:;
+  worker-src blob:
+```
+
+| Directive | Has to allow | Without it |
+| --- | --- | --- |
+| `style-src` | `'unsafe-inline'`, and no nonce or hash next to it, because they turn it off | The toolbar and panels lose their layout. |
+| `img-src` | `blob:` and `data:` | Pictures and the Library's icons stay empty, and exports fail. |
+| `worker-src` | `blob:` | Pictures cannot be imported, and once someone has tried twice, exports no longer finish. Exports are also slower on phones. |
+| `font-src` | The site the fonts come from | Text on the canvas shows in another font. |
+| `connect-src` | The site the fonts come from | Exports show text in another font. |
+
+If you leave `worker-src` out, browsers go by `script-src` or `default-src`, which rarely allow `blob:`. The [online icon search](/docs/iconify#network-use) needs one more address in `connect-src`.

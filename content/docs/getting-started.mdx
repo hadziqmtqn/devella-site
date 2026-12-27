@@ -39,6 +39,8 @@ All of them install from the npm registry. `@devella/core` comes with `@devella/
 
 The bundled handwriting fonts load from the package itself, so your bundler must serve files referenced with `new URL(…, import.meta.url)`. Vite, webpack 5, Rollup and esbuild do this.
 
+If your site sends a Content Security Policy, see [what it has to allow](/docs/browser-support#content-security-policy).
+
 ## Add the canvas
 
 Importing the package registers the `<devella-canvas>` element. Give it a size; it fills its box.

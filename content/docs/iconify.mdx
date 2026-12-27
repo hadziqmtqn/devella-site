@@ -45,7 +45,7 @@ Sets in Iconify's Logos and Programming categories are searched from the Logos t
 - **After that**, a search starts shortly after someone stops typing. It asks the API for the list of sets (once), for the matches, and for the drawings of the icons found, one request per set.
 - **What is sent** is the search text, the ids of the sets you allow, and the names of the icons found. Nothing from the document is sent. The API's server also sees the visitor's IP address, as any website does.
 
-If your site has a Content Security Policy, allow the API in `connect-src`: `https://api.iconify.design`, or your own `apiHost`.
+If your site has a Content Security Policy, allow the API in `connect-src`: `https://api.iconify.design`, or your own `apiHost`. The canvas itself needs [a few more rules](/docs/browser-support#content-security-policy).
 
 ## Licenses
 
