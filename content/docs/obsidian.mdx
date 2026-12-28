@@ -7,7 +7,7 @@ Devella for Obsidian puts the same canvas inside your vault. Each notebook is on
 
 <img src="/images/obsidian-showcase.jpg" alt="A two-page Devella notebook open in Obsidian: a weekly plan with a sticky note, a to-do list, a timetable and the six handwriting fonts, next to biology notes with a labelled diagram, a table and sticky notes" width={2400} height={1351} className="rounded-lg" />
 
-<Callout title="Version 0.1.7">
+<Callout title="Version 0.1.8">
   The plugin is in beta and listed in Obsidian's [Community directory](https://community.obsidian.md/plugins/devella). It needs Obsidian 1.13 or later. It has been tested on desktop (macOS and Windows). On Android, the main parts have been tested on one phone. iPhone and iPad have not been tested yet.
 </Callout>
 
@@ -49,6 +49,8 @@ For a sample, download the notebook in the picture above, [`Study journal.devell
 
 Insert a picture from the toolbar, or drop or paste it on the canvas. Like the web editor, the plugin scales the picture down to 2,560 px on the longest side and saves it as WebP, which drops EXIF data. The file goes in the attachment folder that Obsidian's settings choose for the note, named `devella-<id>.webp`.
 
+- PNG, JPEG, WebP, GIF and SVG files can be added.
+- When a picture cannot be added, a short message says why: the file may be damaged, it is not one of these formats, or the vault could not keep it, for example because the storage is full.
 - The same picture is saved only once.
 - Moving or renaming the note keeps its pictures showing.
 - The plugin never deletes image files, so deleting a picture and undoing it is safe. Remove unused files yourself.
