@@ -66,7 +66,7 @@ document.body.append(canvas);
 | `tools` | The tool toolbar, top centre (bottom on narrow screens). |
 | `history` | Undo and Redo at the end of the toolbar. |
 | `zoom` | The zoom bar, bottom-left. `'collapsed'` [tucks it into the edge](#a-zoom-bar-that-waits-at-the-edge). |
-| `reading` | Reading mode's book button and its Previous / Next bar. `enterReadingMode()` still works without it. |
+| `reading` | Reading mode's book button and its Previous / Next bar, at the bottom, or at the left edge in a low, wide canvas such as on a phone held sideways. `enterReadingMode()` still works without it. |
 | `contextMenu` | The context menu: right click, long press, or Shift + F10. Without it the browser's own menu opens. |
 | `pages` | The Pages panel (thumbnails and outline), its button, and the page indicator. |
 | `brand` | The Devella wordmark and the document's title, top-left. |
@@ -92,7 +92,7 @@ A press on the tab opens the bar. A press outside the bar, or Esc while the focu
 
 ### Room for your own bars
 
-If your app draws a bar over an edge of the canvas, say how much room it takes, in CSS pixels. The toolbar, panels, menus and the watermark move in by that much. The canvas still fills its box, so notes show under a translucent bar. Exports do not change.
+If your app draws a bar over an edge of the canvas, say how much room it takes, in CSS pixels. The toolbar, panels, menus and the watermark move in by that much, and reading mode fits its page in the room that is left. The canvas still fills its box, so notes show under a translucent bar. Exports do not change.
 
 ```js
 canvas.ui = { insets: { bottom: 56 } };
