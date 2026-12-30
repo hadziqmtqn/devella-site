@@ -2,7 +2,7 @@ import { appName, devellaRepo, siteUrl } from '@/lib/shared';
 import { faq } from './data';
 
 export const homeDescription =
-  'Devella is a free, open-source notebook canvas that turns typed text into neat handwriting. Add it to any web app as a web component or a React component. MIT licensed.';
+  'Devella is a free, open-source notebook canvas that turns typed text into neat handwriting. Use it in Obsidian as a plugin, or add it to any web app as a web component or a React component.';
 
 const data = [
   {
