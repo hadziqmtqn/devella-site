@@ -93,7 +93,7 @@ export function IslandNav(props: ComponentProps<'header'>) {
           </span>
         </Link>
 
-        <nav aria-label="Main" className="max-[860px]:hidden">
+        <nav aria-label="Main" className="max-[1000px]:hidden">
           <ul className="flex items-center gap-0.5">
             {navLinks.map((link) => (
               <li key={link.href}>
@@ -109,11 +109,11 @@ export function IslandNav(props: ComponentProps<'header'>) {
           {SearchTrigger && (
             <SearchTrigger hideIfDisabled className="island-icon grid place-items-center" />
           )}
-          {ThemeSwitch && <ThemeSwitch className="max-[860px]:hidden" />}
+          {ThemeSwitch && <ThemeSwitch className="max-[1000px]:hidden" />}
           <a
             href={devellaRepo}
             aria-label="Devella on GitHub"
-            className="island-icon grid place-items-center max-[860px]:hidden"
+            className="island-icon grid place-items-center max-[1000px]:hidden"
           >
             <Icon name="github" />
           </a>
@@ -129,7 +129,7 @@ export function IslandNav(props: ComponentProps<'header'>) {
             aria-expanded={open}
             aria-controls={menuId}
             onClick={() => setOpen((value) => !value)}
-            className="island-icon grid place-items-center min-[861px]:hidden"
+            className="island-icon grid place-items-center min-[1000px]:hidden"
           >
             <svg
               width="20"
@@ -147,7 +147,7 @@ export function IslandNav(props: ComponentProps<'header'>) {
         </div>
 
         {open && (
-          <div id={menuId} className="island-menu grid min-[861px]:hidden">
+          <div id={menuId} className="island-menu grid min-[1000px]:hidden">
             <nav aria-label="Menu">
               <ul className="grid gap-0.5">
                 {navLinks.map((link) => (

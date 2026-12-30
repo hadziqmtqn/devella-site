@@ -26,6 +26,7 @@ test('the landing page has one h1, named sections and FAQ data', async ({ page }
   for (const name of [
     'Write, arrange, connect',
     'Start on the right paper',
+    'The same notebook, inside your vault',
     'A web component and a React component',
     'Open source, MIT licensed',
     'Frequently asked questions',
@@ -77,7 +78,7 @@ test('the landing header turns into a pill when the page scrolls', async ({ page
 test('the landing header links are reachable from the keyboard', async ({ page }) => {
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Main' });
-  for (const name of ['Features', 'Pages', 'FAQ', 'Docs', 'Playground']) {
+  for (const name of ['Features', 'Pages', 'Obsidian', 'FAQ', 'Docs', 'Playground']) {
     await expect(nav.getByRole('link', { name })).toBeVisible();
   }
   await page.keyboard.press('Tab');
@@ -120,7 +121,8 @@ test('the docs keep the Fumadocs header', async ({ page }) => {
   await expect(page.getByRole('navigation', { name: 'Main' })).toHaveCount(0);
 });
 
-for (const width of [375, 768, 1280]) {
+// 999 and 1000: either side of where the header's links fold into the menu.
+for (const width of [320, 375, 768, 999, 1000, 1280]) {
   test(`the landing page fits ${width} px without scrolling sideways`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
@@ -213,12 +215,51 @@ for (const path of [
   });
 }
 
-test('the Obsidian page shows its picture', async ({ page }) => {
-  await page.goto('/docs/obsidian');
-  const picture = page.getByRole('img', { name: /Devella notebook open in Obsidian/ });
-  await expect(picture).toBeVisible();
-  expect(await picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(2400);
-});
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`the landing and the Obsidian page show one picture, in the ${colorScheme} theme`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme });
+    const loaded = new Set<string>();
+    page.on('request', (request) => {
+      const { pathname } = new URL(request.url());
+      if (pathname.startsWith('/images/')) loaded.add(pathname);
+    });
+    for (const path of ['/', '/docs/obsidian']) {
+      await page.goto(path);
+      const picture = page.getByRole('img', { name: /Devella notebook open in Obsidian/ });
+      await expect(picture).toHaveCount(1);
+      await picture.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBe(2400);
+    }
+    expect([...loaded]).toEqual([`/images/obsidian-${colorScheme}.webp`]);
+  });
+}
+
+for (const width of [375, 1280]) {
+  test(`at ${width} px, the first screen leads to the Obsidian section`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    const link = page
+      .locator('main section')
+      .first()
+      .getByRole('link', { name: 'Devella for Obsidian' });
+    await expect(link).toBeInViewport({ ratio: 1 });
+    // One line: no taller than its minimum height.
+    expect((await link.boundingBox())?.height).toBeLessThanOrEqual(45);
+    await link.click();
+    const section = page.getByRole('region', { name: 'The same notebook, inside your vault' });
+    await expect(section.getByRole('heading', { level: 2 })).toBeInViewport();
+    await expect(section.getByRole('link', { name: 'Get the plugin' })).toHaveAttribute(
+      'href',
+      'https://community.obsidian.md/plugins/devella',
+    );
+    await section.getByRole('link', { name: 'How it works' }).click();
+    await expect(page).toHaveURL(/\/docs\/obsidian$/);
+  });
+}
 
 test('pages carry share tags, an Open Graph image and a favicon', async ({ page, request }) => {
   for (const path of ['/', '/docs/getting-started']) {
@@ -243,7 +284,11 @@ test('from the keyboard, Tab reaches "Try the canvas" before the editor', async 
   await page.goto('/');
   const hero = page.getByTestId('live-canvas');
   await expect(hero).toHaveAttribute('data-ready', 'true');
-  await page.locator('main section').first().getByRole('link', { name: 'GitHub' }).focus();
+  await page
+    .locator('main section')
+    .first()
+    .getByRole('link', { name: 'Devella for Obsidian' })
+    .focus();
   await page.keyboard.press('Tab');
   const activate = hero.getByRole('button', { name: 'Try the canvas' });
   await expect(activate).toBeFocused();

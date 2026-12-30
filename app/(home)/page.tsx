@@ -5,6 +5,7 @@ import { Faq } from '@/components/home/faq';
 import { Features } from '@/components/home/features';
 import { Hero } from '@/components/home/hero';
 import { homeDescription, JsonLd } from '@/components/home/json-ld';
+import { Obsidian } from '@/components/home/obsidian';
 import { OpenSource } from '@/components/home/open-source';
 import { Pages } from '@/components/home/pages';
 import { shareMetadata } from '@/lib/metadata';
@@ -25,6 +26,7 @@ export default function HomePage() {
       <Hero />
       <Features />
       <Pages />
+      <Obsidian />
       <Developers />
       <OpenSource />
       <Faq />

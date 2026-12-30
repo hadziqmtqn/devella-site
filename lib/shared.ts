@@ -8,6 +8,9 @@ export const docsRoute = '/docs';
 /** The editor's repository, linked from the navigation. */
 export const devellaRepo = 'https://github.com/hadziqmtqn/devella';
 
+/** The Obsidian plugin's page in Obsidian's Community directory. */
+export const obsidianPluginUrl = 'https://community.obsidian.md/plugins/devella';
+
 /** This site's repository, for "Edit on GitHub" links. */
 export const gitConfig = {
   user: 'hadziqmtqn',

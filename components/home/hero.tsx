@@ -1,4 +1,5 @@
 import type { Document } from '@devella/core';
+import Link from 'next/link';
 import { devellaRepo, playgroundUrl } from '@/lib/shared';
 import { worksWith } from './data';
 import { EditorMock } from './editor-mock';
@@ -46,6 +47,19 @@ export function Hero() {
               GitHub
             </Button>
           </div>
+          <Link
+            href="/#obsidian"
+            className="ld-lift flex min-h-11 items-center gap-2 rounded-full bg-ld-soft py-1.5 pr-3.5 pl-2 sm:gap-2.5 sm:pr-4.5 text-[15px] sm:text-base"
+          >
+            <span className="rounded-full bg-ld-tint px-2.5 py-0.5 text-[13px] font-semibold text-ld-tint-ink">
+              New
+            </span>
+            <span>
+              <strong className="font-semibold">Devella for Obsidian</strong>
+              <span className="max-sm:hidden">: use it in your vault</span>
+            </span>
+            <span aria-hidden="true">→</span>
+          </Link>
           <EditorMock live={sampleDocument as unknown as Document} />
         </div>
       </section>

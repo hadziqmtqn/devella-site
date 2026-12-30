@@ -42,6 +42,7 @@ export const toolbar: (keyof typeof icons | '|')[] = [
 export const navLinks: { label: string; href: string }[] = [
   { label: 'Features', href: '/#features' },
   { label: 'Pages', href: '/#pages' },
+  { label: 'Obsidian', href: '/#obsidian' },
   { label: 'FAQ', href: '/#faq' },
   { label: 'Docs', href: '/docs' },
   { label: 'Playground', href: playgroundUrl },
@@ -149,6 +150,13 @@ export const papers: { kind: PaperKind; name: string; description: string }[] = 
   },
 ];
 
+/** What the Obsidian plugin does, from its docs page (content/docs/obsidian.mdx). */
+export const obsidianPoints: string[] = [
+  'Each notebook is one Markdown file in your vault',
+  'Obsidian’s search, backlinks and graph see its words',
+  'Embed a notebook page in any other note',
+];
+
 export const roadmapUrl = 'https://github.com/users/hadziqmtqn/projects/9';
 
 export const roadmap: { title: string; color: string; items: string[] }[] = [
@@ -219,6 +227,7 @@ export const footerColumns: { title: string; links: { label: string; href: strin
     links: [
       { label: 'Features', href: '/#features' },
       { label: 'Notebook pages', href: '/#pages' },
+      { label: 'Devella for Obsidian', href: '/docs/obsidian' },
       { label: 'Playground', href: playgroundUrl },
     ],
   },
